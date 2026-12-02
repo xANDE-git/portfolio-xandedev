@@ -1,0 +1,157 @@
+/* Base 16: vidraçaria luz (referência: bendheim.com). Nível 1, sem animação. */
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+:root{
+  --preto:#1C2023;     /* seção escura e rodapé */
+  --tinta:#2E3336;     /* texto */
+  --apoio:#5F676C;     /* texto secundário */
+  --linha:#E3E6E8;
+  --turquesa:#2FD2BC;  /* destaque: botão principal */
+  --turquesa-claro:#E2F7F3; /* destaque 2: faixa final */
+  --raio:999px;
+  --lado:clamp(24px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.65 Figtree,system-ui,sans-serif;color:var(--tinta);background:#fff}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2{font-weight:500;line-height:1.1;letter-spacing:-.015em}
+h2{font-size:clamp(28px,2.6vw,34px)}
+svg{width:1.15em;height:1.15em;flex:none;fill:currentColor}
+figure{margin:0}
+
+/* Botão: um estilo só, em pílula turquesa */
+.botao{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:var(--raio);background:var(--turquesa);color:#08201C;font-weight:500;font-size:17px;transition:background .2s}
+.botao:hover{background:#5FE0CE}
+.botao.grande{padding:16px 32px;font-size:18px}
+.sublinhado{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
+.sublinhado:hover{color:#0E8F7D}
+
+/* Topo transparente com linha fina sobre a foto */
+.topo{position:absolute;z-index:5;top:0;left:0;right:0;padding:0 var(--lado);color:#fff}
+.topo-util{display:none;justify-content:flex-end;gap:32px;padding:16px 0 8px;font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.topo-util a{display:inline-flex;align-items:center;gap:8px}
+.topo-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.6)}
+.marca{display:inline-flex;align-items:baseline;gap:10px;font-size:30px;font-weight:800;letter-spacing:.06em;line-height:1}
+.marca small{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.topo nav{display:none;gap:40px;font-size:18px;font-weight:500}
+.topo nav a:hover{opacity:.75}
+.topo .botao span{display:none}
+.topo .botao{padding:12px}
+
+/* Capa: foto cheia, título gigante e leve em duas linhas deslocadas */
+.capa{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#7E93A6;overflow:hidden}
+.capa-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,30,40,.45),rgba(18,30,40,.15) 40%,rgba(18,30,40,.55))}
+.capa h1{position:relative;z-index:1;font-size:clamp(44px,8.6vw,128px);font-weight:300;line-height:1.02;letter-spacing:-.025em;padding:160px var(--lado) 40px}
+.capa h1 span{display:block}
+.capa h1 span+span{padding-left:clamp(24px,10vw,200px)}
+.capa-caixa{position:relative;z-index:1;margin:0 var(--lado) 40px;padding:24px;border:1px solid rgba(255,255,255,.7);max-width:560px}
+.capa-caixa p{font-weight:500;font-size:18px;margin-bottom:24px}
+
+/* Linhas de produto: texto à esquerda, foto grande à direita */
+.produtos{padding:24px var(--lado) 0}
+.linha{display:grid;gap:24px;padding:40px 0;border-bottom:1px solid var(--linha)}
+.linha-texto{position:relative}
+.linha-texto p{color:var(--apoio);margin:16px 0 24px;max-width:42ch}
+.linha figure{overflow:hidden}
+.linha img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.vidro{display:none;color:#8FDCD0;width:150px;height:150px}
+
+/* Seção escura */
+.escuro{background:var(--preto);color:#fff;padding:64px var(--lado);display:grid;gap:40px}
+.escuro h2{font-size:clamp(36px,4vw,56px)}
+.escuro-texto>p{color:#C9CFD3;margin:24px 0 40px;max-width:48ch}
+.escuro ul{list-style:none;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.escuro li{display:grid;gap:4px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.escuro li b{font-size:24px;font-weight:300}
+.escuro li span{color:#C9CFD3}
+.escuro img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* Frase grande e dois projetos */
+.frase{padding:64px var(--lado);display:grid;gap:40px}
+.frase h2{font-size:clamp(36px,4vw,56px);max-width:15ch}
+.frase-texto .vidro{margin-top:40px}
+.projetos{display:grid;gap:24px}
+.projetos img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.projetos figcaption{margin-top:16px;text-decoration:underline;text-underline-offset:4px;max-width:30ch}
+
+/* Nota, endereço e horário */
+.contato{padding:64px var(--lado);display:grid;gap:40px;border-top:1px solid var(--linha)}
+.contato h2{font-size:24px;margin-bottom:8px}
+.contato address{font-style:normal;margin-bottom:16px}
+.contato p{color:var(--apoio)}
+.nota p{margin-bottom:16px}
+.numero{font-size:clamp(88px,9vw,128px);font-weight:300;line-height:.9;letter-spacing:-.04em;color:var(--tinta)!important;margin-bottom:8px!important}
+
+/* Faixa final turquesa-clara */
+.chamada{background:var(--turquesa-claro);padding:64px var(--lado);display:grid;gap:32px;align-items:center}
+.chamada h2{font-size:clamp(30px,3.4vw,46px);max-width:22ch}
+
+/* Rodapé */
+.rodape{background:var(--preto);color:#C9CFD3;padding:64px var(--lado) 104px;display:grid;gap:32px;font-size:16px}
+.rodape .marca{color:#fff;margin-bottom:16px}
+.rodape p{max-width:46ch}
+.rodape a{display:block;padding:4px 0}
+.rodape a:hover{color:#fff}
+.credito{font-size:14px;opacity:.7}
+
+/* Botão fixo de WhatsApp */
+.zap{position:fixed;z-index:9;right:16px;bottom:16px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.zap svg{width:30px;height:30px}
+
+@media (min-width:760px){
+  .topo .botao span{display:inline}
+  .topo .botao{padding:12px 26px}
+  .projetos{grid-template-columns:1fr 1fr}
+  .contato{grid-template-columns:repeat(3,1fr)}
+  .rodape{grid-template-columns:2fr 1fr}
+}
+@media (min-width:1024px){
+  .topo-util{display:flex}
+  .topo nav{display:flex}
+  .capa h1{padding-bottom:0;margin-bottom:-24px}
+  .capa-caixa{align-self:flex-end;margin:0;padding:40px 64px 40px 40px;border-right:0;border-bottom:0;max-width:640px}
+  .linha{grid-template-columns:4fr 8fr;gap:64px;padding:64px 0}
+  .linha-texto{padding-right:24px}
+  .linha img{aspect-ratio:16/10}
+  .vidro{display:block;position:absolute;left:0;bottom:0}
+  .escuro{grid-template-columns:1fr 1fr;gap:64px;padding:104px var(--lado);align-items:center}
+  .frase{grid-template-columns:5fr 7fr;gap:64px;padding:104px var(--lado)}
+  .contato{padding:104px var(--lado)}
+  .chamada{grid-template-columns:1fr auto;padding:104px var(--lado)}
+}
+
+/* Página 404 */
+.erro{min-height:100svh;display:grid;gap:24px;padding:24px;place-content:center;justify-items:start}
+
+.marca{align-items:center}
+.logo{width:32px;height:32px;fill:none}
+.capa h1{font-size:clamp(40px,7vw,108px)}
+
+/* Assinatura no fim do rodapé */
+.rodape-fim{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.rodape .xm-logo{display:flex;align-items:center;gap:12px;margin-left:auto;padding:8px 0;font-size:13px;opacity:.75;transition:opacity .2s}
+.rodape .xm-logo:hover,.rodape .xm-logo:focus-visible{opacity:1;color:#fff}
+
+/* Animação */
+@keyframes sobe{from{opacity:0;translate:0 24px}}
+@keyframes aproxima{from{scale:1.1}}
+@media (prefers-reduced-motion:no-preference){
+  .anima .rev{opacity:0;translate:0 24px}
+  .anima .rev.visto{opacity:1;translate:0 0;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+  .capa h1 span{animation:desliza 1s cubic-bezier(.2,.7,.2,1) backwards}
+  .capa h1 span+span{animation-name:desliza-volta;animation-delay:.15s}
+  .capa-caixa{animation:sobe .8s ease .5s backwards}
+  .capa-foto{animation:aproxima 8s ease-out backwards}
+  .anima .abre img{clip-path:inset(0 0 100% 0)}
+  .anima .abre.visto img{clip-path:inset(0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+  .anima .rev .vidro{rotate:-45deg;transition:rotate 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+  .anima .rev.visto .vidro{rotate:0deg}
+}
+@keyframes desliza{from{opacity:0;translate:-48px 0}}
+@keyframes desliza-volta{from{opacity:0;translate:48px 0}}
+.rodape .xm-logo svg{width:28px;height:25px}
+.xm-logo{display:flex;flex-direction:column;align-items:flex-end;gap:5px;width:fit-content;margin:0 0 0 auto;padding:16px 18px 12px;color:inherit;opacity:.6;font-size:12px;font-weight:500;line-height:1.2;font-family:inherit;letter-spacing:.01em;text-decoration:none;transition:opacity .2s}.xm-logo:hover,.xm-logo:focus-visible{opacity:1}
+.voltar-pf{position:fixed;left:14px;bottom:14px;z-index:9999;background:#0E0F0C;color:#ECEBE4;border:2px solid #D8F27B;padding:10px 15px;font:600 14px/1 Arial,Helvetica,sans-serif;text-decoration:none;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45)}.voltar-pf:hover,.voltar-pf:focus-visible{background:#D8F27B;color:#0E0F0C}
