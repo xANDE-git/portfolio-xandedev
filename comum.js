@@ -56,35 +56,78 @@
   });
 })();
 
-// /carreira/: no fim da página, o botão de currículo da barra lateral vai até a linha "Currículo" do contato
-// e ela fica verde. Subindo, ele volta. Com "reduzir movimento", só troca, sem animação.
+// /carreira/: no fim da página, o botão de currículo da barra lateral passa para a linha "Currículo" do contato
+// (que fica verde) e, subindo, volta para a barra. Prévia com 3 modelos: ?anim=a (voo), b (troca), c (risco).
+// Com "reduzir movimento", só troca de lugar, sem animação.
 (function () {
   var bt = document.querySelector('.lado .acoes .bt'), li = document.querySelector('.cont-l .cv-l');
-  if (!bt || !li || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches, voo = null, clone = null, espera = 0;
-  function para() { if (voo) { voo.cancel(); voo = null; } if (clone) { clone.remove(); clone = null; } }
-  function voa(de, ate, fim) {
-    para();
-    var a = de.getBoundingClientRect(), b = ate.getBoundingClientRect();
-    if (quieto || !a.width || !b.width) { fim(); return; }
+  if (!bt || !li || !('IntersectionObserver' in window)) return;
+  var a = li.querySelector('a'), raiz = document.documentElement;
+  var m = (/[?&]anim=([abc])/.exec(location.search) || [, 'a'])[1];
+  raiz.classList.add('cv-' + m);
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IDA = { a: 300, b: 280, c: 360 }[m], VOLTA = { a: 180, b: 160, c: 200 }[m];
+  var raf = 0, clone = null, dentro = false;
+  var sai = function (t) { return 1 - Math.pow(1 - t, 3); };              // desacelera no fim
+  var vai = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }; // acelera e desacelera
+  var mix = function (p, q, t) { return p + (q - p) * t; };
+
+  function limpa() { cancelAnimationFrame(raf); if (clone) { clone.remove(); clone = null; } }
+  function fixa(on) { // estado final, sem transição: a linha e o botão trocam no mesmo quadro
+    limpa();
+    raiz.classList.add('cv-sem');
+    li.classList.toggle('cv-on', on);
+    bt.classList.toggle('cv-fora', on);
+    void li.offsetWidth;
+    raiz.classList.remove('cv-sem');
+  }
+  // Move um bloco verde entre dois elementos, medindo os dois a cada quadro (segue a rolagem).
+  function voa(de, ate, ms, curva, desenha, fim) {
+    limpa();
     clone = document.createElement('div');
     clone.className = 'cv-voo';
     clone.setAttribute('aria-hidden', 'true');
-    // posição na página (não na tela): se a pessoa continuar rolando, ele ainda chega no lugar certo
-    clone.style.cssText = 'left:' + (a.left + scrollX) + 'px;top:' + (a.top + scrollY) + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    clone.innerHTML = a.innerHTML;
+    clone.style.fontSize = getComputedStyle(a).fontSize;
     document.body.appendChild(clone);
-    voo = clone.animate([{ transform: 'none' }, { transform: 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + b.width / a.width + ',' + b.height / a.height + ')' }],
-      { duration: 650, easing: 'cubic-bezier(.65,0,.25,1)' });
-    voo.onfinish = function () { para(); fim(); };
+    var t0 = performance.now();
+    (function passo(agora) {
+      var t = Math.min(1, (agora - t0) / ms), p = de.getBoundingClientRect(), q = ate.getBoundingClientRect();
+      desenha(clone, p, q, curva(t), t);
+      if (t < 1) raf = requestAnimationFrame(passo); else fim();
+    })(t0);
   }
-  function entra() { bt.classList.add('cv-fora'); voa(bt, li, function () { li.classList.add('cv-on'); }); }
-  function sai() { li.classList.remove('cv-on'); voa(li, bt, function () { bt.classList.remove('cv-fora'); }); }
-  var dentro = false;
+  function caixa(c, x, y, w, h) { c.style.transform = 'translate(' + x + 'px,' + y + 'px)'; c.style.width = w + 'px'; c.style.height = h + 'px'; }
+  // A: voo direto; o texto da linha já vem dentro do bloco e aparece na segunda metade.
+  function voo(c, p, q, k, t) {
+    caixa(c, mix(p.left, q.left, k), mix(p.top, q.top, k), mix(p.width, q.width, k), mix(p.height, q.height, k));
+    c.style.setProperty('--tx', Math.max(0, (k - .45) / .55));
+  }
+  function voo_volta(c, p, q, k, t) { voo(c, p, q, k, t); c.style.setProperty('--tx', Math.max(0, 1 - k * 2.5)); }
+  // C: vira um risco fino, desliza até a base da linha e sobe preenchendo.
+  function risco(c, p, q, k, t) {
+    var fino = 4, f = .7;
+    if (k < f) { var u = k / f, hh = mix(p.height, fino, Math.min(1, u * 2.2)), base = mix(p.bottom, q.bottom, u); caixa(c, mix(p.left, q.left, u), base - hh, mix(p.width, q.width, u), hh); c.style.setProperty('--tx', 0); }
+    else { var v = (k - f) / (1 - f), h = mix(fino, q.height, v); caixa(c, q.left, q.top + q.height - h, q.width, h); c.style.setProperty('--tx', v); }
+  }
+  function risco_volta(c, p, q, k, t) { risco(c, p, q, 1 - k, t); }
+
+  function entra() {
+    if (quieto || m === 'b') { fixa(true); return; }
+    bt.classList.add('cv-fora');
+    voa(bt, li, IDA, m === 'a' ? vai : sai, m === 'a' ? voo : risco, function () { fixa(true); });
+  }
+  function volta() {
+    if (quieto || m === 'b') { fixa(false); return; }
+    li.classList.remove('cv-on');
+    bt.classList.add('cv-fora');
+    if (m === 'a') voa(li, bt, VOLTA, vai, voo_volta, function () { fixa(false); });
+    else voa(bt, li, VOLTA, sai, risco_volta, function () { fixa(false); });
+  }
   new IntersectionObserver(function (es) {
     var v = es[0].isIntersecting;
     if (v === dentro) return;
-    dentro = v; clearTimeout(espera);
-    // espera a lista terminar de surgir antes de medir o destino
-    espera = setTimeout(v ? entra : sai, v ? 250 : 0);
-  }, { threshold: 1 }).observe(li);
+    dentro = v;
+    (v ? entra : volta)();
+  }, { threshold: .6 }).observe(li);
 })();
