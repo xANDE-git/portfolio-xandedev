@@ -199,20 +199,7 @@
 .cv-voo span:first-child{font-weight:400}
 .cv-voo .tl{background:none}.cv-voo .st{color:var(--f)}
 .lado .acoes .bt.cv-fora{visibility:hidden}
-.cr .cont-l .cv-l a{position:relative;isolation:isolate;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.cr .cont-l .cv-l a{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
 .cr .cont-l .cv-l.cv-on a{background:var(--a);color:var(--f);padding-left:16px;padding-right:16px}
 .cr .cont-l .cv-l.cv-on a span:first-child,.cr .cont-l .cv-l.cv-on .st{color:var(--f)}
 .cr .cont-l .cv-l.cv-on .tl{background-image:linear-gradient(var(--f),var(--f))}
-/* B: o botão some para baixo e a linha se preenche da esquerda para a direita, com o texto junto. */
-.cv-b .cr .cont-l .cv-l.cv-on a{background:none}
-.cv-b .cr .cont-l .cv-l a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--a);transform:scaleX(0);transform-origin:left}
-.cv-b .cr .cont-l .cv-l.cv-on a::before{transform:none}
-@media(prefers-reduced-motion:no-preference){
-  .cv-b .cr .cont-l .cv-l a{transition:color .3s var(--e),padding .3s var(--e)}
-  .cv-b .cr .cont-l .cv-l a span:first-child,.cv-b .cr .cont-l .cv-l .st{transition:color .3s var(--e)}
-  .cv-b .cr .cont-l .cv-l a::before{transition:transform .3s var(--e)}
-  .cv-b .lado .acoes .bt{transition:opacity .15s,transform .15s var(--e),visibility 0s}
-  .cv-b .lado .acoes .bt.cv-fora{opacity:0;transform:translateY(10px);transition:opacity .15s,transform .15s var(--e),visibility 0s .15s}
-  .cv-b .cr .cont-l .cv-l:not(.cv-on) a,.cv-b .cr .cont-l .cv-l:not(.cv-on) a::before,.cv-b .cr .cont-l .cv-l:not(.cv-on) a span:first-child,.cv-b .cr .cont-l .cv-l:not(.cv-on) .st{transition-duration:.18s}
-}
-.cv-sem:not(.cv-b) .cr .cont-l .cv-l a,.cv-sem:not(.cv-b) .cr .cont-l .cv-l a *{transition:none!important}
