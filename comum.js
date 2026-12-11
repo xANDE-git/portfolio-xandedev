@@ -55,3 +55,36 @@
     try { localStorage.setItem('lado', off ? 'off' : 'on'); } catch (e) {}
   });
 })();
+
+// /carreira/: no fim da página, o botão de currículo da barra lateral vai até a linha "Currículo" do contato
+// e ela fica verde. Subindo, ele volta. Com "reduzir movimento", só troca, sem animação.
+(function () {
+  var bt = document.querySelector('.lado .acoes .bt'), li = document.querySelector('.cont-l .cv-l');
+  if (!bt || !li || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches, voo = null, clone = null, espera = 0;
+  function para() { if (voo) { voo.cancel(); voo = null; } if (clone) { clone.remove(); clone = null; } }
+  function voa(de, ate, fim) {
+    para();
+    var a = de.getBoundingClientRect(), b = ate.getBoundingClientRect();
+    if (quieto || !a.width || !b.width) { fim(); return; }
+    clone = document.createElement('div');
+    clone.className = 'cv-voo';
+    clone.setAttribute('aria-hidden', 'true');
+    // posição na página (não na tela): se a pessoa continuar rolando, ele ainda chega no lugar certo
+    clone.style.cssText = 'left:' + (a.left + scrollX) + 'px;top:' + (a.top + scrollY) + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
+    document.body.appendChild(clone);
+    voo = clone.animate([{ transform: 'none' }, { transform: 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + b.width / a.width + ',' + b.height / a.height + ')' }],
+      { duration: 650, easing: 'cubic-bezier(.65,0,.25,1)' });
+    voo.onfinish = function () { para(); fim(); };
+  }
+  function entra() { bt.classList.add('cv-fora'); voa(bt, li, function () { li.classList.add('cv-on'); }); }
+  function sai() { li.classList.remove('cv-on'); voa(li, bt, function () { bt.classList.remove('cv-fora'); }); }
+  var dentro = false;
+  new IntersectionObserver(function (es) {
+    var v = es[0].isIntersecting;
+    if (v === dentro) return;
+    dentro = v; clearTimeout(espera);
+    // espera a lista terminar de surgir antes de medir o destino
+    espera = setTimeout(v ? entra : sai, v ? 250 : 0);
+  }, { threshold: 1 }).observe(li);
+})();

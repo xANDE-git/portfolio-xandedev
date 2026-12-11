@@ -193,3 +193,11 @@
 .lado nav a.voltar-cel{color:var(--t);padding-right:14px;margin-right:-6px;border-right:1px solid #45483E}
 .b-pc{display:none}
 @media(min-width:1000px){.voltar-pc{display:block;font-size:14px;margin-bottom:-16px}.lado nav a.voltar-cel{display:none}.b-pc{display:inline}.b-cel{display:none}}
+
+/* Currículo: o botão da barra lateral vai até a linha do contato no fim da página (comum.js). */
+.cv-voo{position:absolute;z-index:50;background:var(--a);transform-origin:0 0;pointer-events:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.lado .acoes .bt.cv-fora{visibility:hidden}
+.cr .cont-l .cv-l a{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.cr .cont-l .cv-l.cv-on a{background:var(--a);color:var(--f);padding-left:16px;padding-right:16px}
+.cr .cont-l .cv-l.cv-on a span:first-child,.cr .cont-l .cv-l.cv-on .st{color:var(--f)}
+@media(prefers-reduced-motion:no-preference){.cr .cont-l .cv-l a{transition:background-color .25s var(--e),color .25s var(--e),padding .3s var(--e)}}
