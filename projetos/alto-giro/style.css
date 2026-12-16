@@ -205,3 +205,5 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}
 .voltar-pf{position:fixed;left:14px;bottom:14px;z-index:9999;background:#0E0F0C;color:#ECEBE4;border:2px solid #D8F27B;padding:10px 15px;font:600 14px/1 Arial,Helvetica,sans-serif;text-decoration:none;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45)}.voltar-pf:hover,.voltar-pf:focus-visible{background:#D8F27B;color:#0E0F0C}
 
 @media(max-width:360px){.voltar-pf{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+
+.rodape h2{color:#EE4A53}

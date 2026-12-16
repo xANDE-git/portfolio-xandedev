@@ -220,3 +220,5 @@ html.js .rev.in { animation: entra .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) 
 .destaque{overflow-x:clip}
 @media(max-width:640px){.voltar-pf{bottom:84px}}
 .xm-logo{color:#F3E4D6}
+
+.faixa-prototipo{background:#F3E4D6;color:#3B2418;font-size:.8125rem;line-height:1.35;text-align:center;padding:8px 16px}
