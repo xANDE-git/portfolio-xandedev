@@ -60,39 +60,54 @@
 .chips li{font-family:var(--mono);font-size:12.5px;line-height:1.3;padding:5px 9px;color:var(--a);background:#14160F;border:1px solid #2C3022}
 
 /* clientes reais: ficha + prints */
-.cc{display:grid;gap:32px;padding:24px 0 64px}
+.cc{display:grid;gap:20px;padding:24px 0 64px}
+.cc h4,.pr h4{margin:0}
 .cc .idx{font-family:var(--mono);font-size:13px;font-weight:400}
-.cc h3{font-weight:900;font-size:clamp(36px,4vw,56px);line-height:1;margin-top:8px}
+.cc h4{margin-bottom:0;font-weight:900;font-size:clamp(36px,4vw,56px);line-height:1;margin-top:8px}
 .cc .tipo{color:var(--m);font-size:16px;margin-top:6px}
-.cc .res{margin-top:20px;max-width:56ch}
-.det{margin-top:24px}
+.cc .res{max-width:56ch}
+
 .det div{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--l);font-size:16px}
 .det dt{font-weight:700}.det dd{color:var(--m)}
-.cc .lks{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;margin-top:24px}
+.cc .lks{display:flex;flex-wrap:wrap;gap:0 20px;align-items:baseline;margin-top:12px}
+.cc .lks a{display:inline-block;padding:10px 0}.cc .outras a{padding-inline:6px}
+/* detalhes técnicos: fechado no celular; no computador o comum.js abre e a linha de abrir some */
+.mais{margin-top:12px;border-bottom:1px solid var(--l)}
+.mais summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid var(--l);font-size:16px;font-weight:600;cursor:pointer;list-style:none}
+.mais summary::-webkit-details-marker{display:none}
+.mais summary::after{content:"+";color:var(--a);font-size:24px;font-weight:600;line-height:1}
+.mais[open] summary::after{content:"–"}
+.mais .resto{color:var(--m);font-size:16px;max-width:60ch;padding-bottom:16px}
+@media(min-width:1000px){.js .mais{border:0;margin-top:20px}.js .mais summary{display:none}}
 .cc .outras{color:var(--m);font-size:15px}.cc .outras a{text-underline-offset:4px}
 .cc-i{position:relative;display:block;padding-bottom:12%;align-self:start}
 .cc-i .pc{aspect-ratio:16/10}
 .cc-i .cel{position:absolute;right:-4px;bottom:0;width:26%;aspect-ratio:390/760;--corte:14px;box-shadow:0 0 0 6px var(--f)}
-@media(min-width:1200px){.cc{grid-template-columns:minmax(420px,.9fr) 1.2fr;gap:64px;align-items:start}.cc-i{margin-top:24px;position:sticky;top:32px}}
+@media(min-width:1200px){.cc{grid-template-columns:minmax(420px,.9fr) 1.2fr;grid-template-rows:auto 1fr;grid-template-areas:"h i" "b i";gap:20px 64px;align-items:start}.cc-h{grid-area:h}.cc-b{grid-area:b}.cc-i{grid-area:i;margin-top:24px;position:sticky;top:32px}}
 
 /* protótipos: linhas clicáveis */
 .prs{border-top:1px solid var(--l)}
-.pr{position:relative;display:grid;grid-template-columns:40px 1fr;gap:4px 16px;padding:24px 0;border-bottom:1px solid var(--l)}
-.pr .idx{font-family:var(--mono);font-size:13px;font-weight:400;padding-top:6px}
-.pr-n h3{font-size:26px;font-weight:900;line-height:1.1}
-.pr-n h3 a{text-decoration:none}.pr-n h3 a::after{content:"";position:absolute;inset:0;z-index:2}
-.pr-n p{color:var(--m);font-size:15px}
-.pr-d{grid-column:2}.pr-d>p{color:var(--m);font-size:16px;max-width:52ch;margin-top:8px}
-.pr-i,.pr-s{display:none}
-@media(min-width:760px){
-  .pr{grid-template-columns:48px 220px 1fr 168px 40px;gap:24px;align-items:start}
-  .pr-d{grid-column:auto}.pr-d>p{margin-top:4px}
-  .pr-i{display:block;aspect-ratio:16/10;--corte:12px}
-  .pr-s{display:block;color:var(--a);font-weight:700;text-align:right;padding-top:4px}.pr-s .st{font-size:22px}
+.pr{position:relative;display:grid;grid-template-columns:36% 1fr;grid-template-areas:"i x" "i n" "i c" "d d";grid-template-rows:auto auto auto auto;align-content:start;gap:0 16px;padding:20px 0;border-bottom:1px solid var(--l)}
+.pr .idx{grid-area:x;font-family:var(--mono);font-size:13px;font-weight:400;line-height:1.3}
+.pr-n{grid-area:n}
+.pr-n h4{font-size:22px;font-weight:900;line-height:1.15}
+.pr-n h4 a{text-decoration:none}.pr-n h4 a::after{content:"";position:absolute;inset:0;z-index:2}
+.pr-n p{color:var(--m);font-size:15px;line-height:1.35}
+.pr-d{display:contents}.pr-d>p{grid-area:d;color:var(--m);font-size:16px;line-height:1.45;max-width:52ch;margin-top:12px}
+.pr-d .chips{grid-area:c;margin-top:8px;align-self:start}
+.pr-i{grid-area:i;aspect-ratio:16/10;--corte:12px;align-self:start}
+.pr-s{display:none}
+/* tela média: os mesmos cartões em duas colunas (a linha larga só cabe a partir de 1300px) */
+@media(min-width:700px) and (max-width:1299px){.prs{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}}
+@media(min-width:1300px){
+  .pr{grid-template-columns:48px 220px 1fr 240px 40px;grid-template-areas:"x n d i s";grid-template-rows:auto;gap:24px;padding:24px 0;align-items:start}
+  .pr .idx{padding-top:6px}.pr-n h4{font-size:26px;line-height:1.1}
+  .pr-d{display:block;grid-area:d}.pr-d>p{margin-top:4px}.pr-d .chips{margin-top:16px}
+  .pr-s{display:block;grid-area:s;color:var(--a);font-weight:700;text-align:right;padding-top:4px}.pr-s .st{font-size:22px}
 }
-@media(hover:hover){.pr:hover h3{color:var(--a)}}
+@media(hover:hover){.pr:hover h4{color:var(--a)}}
 @media(prefers-reduced-motion:no-preference){
-  .pr h3{transition:color .25s var(--e)}.pr-i img{transition:transform .5s var(--e)}.pr-s .st{transition:transform .3s var(--e)}
+  .pr h4{transition:color .25s var(--e)}.pr-i img{transition:transform .5s var(--e)}.pr-s .st{transition:transform .3s var(--e)}
   @media(hover:hover){.pr:hover .pr-i img{transform:scale(1.04)}.pr:hover .pr-s .st{transform:translate(3px,-3px)}}
 }
 
@@ -111,7 +126,7 @@
 .cr-cont-g::before{content:"";position:absolute;top:-2px;right:-2px;width:34px;height:34px;background:var(--a);clip-path:polygon(0 0,100% 0,100% 100%)}
 .cr-cont-g .grande{margin:0;max-width:18ch}
 .cr .cont-l li{border-top:1px solid var(--l)}.cr .cont-l li:last-child{border-bottom:1px solid var(--l)}
-.cr .cont-l a span:first-child{color:var(--m)}
+.cr .cont-l a>span:first-child{color:var(--m)}
 .cr .cont-l .tl{background-image:linear-gradient(var(--a),var(--a))}
 .cr .cont-l .st{color:var(--a)}
 @media(min-width:1200px){.cr-cont-g{grid-template-columns:1.1fr 1fr;align-items:start;gap:64px;padding:56px}}
@@ -148,7 +163,6 @@
   .cr-hero .hero-i{grid-area:i;align-self:center}
   .cr-hero .trio{display:none}
   .cr-sec{padding-top:80px}
-  .pr{grid-template-columns:48px 220px 1fr 240px 40px}
 }
 /* botão que recolhe a barra lateral (só no computador) */
 .lado-bt{display:none}
@@ -190,9 +204,8 @@
 .voltar i{font-style:normal;color:var(--a);margin-right:6px}
 .voltar:hover{text-decoration:underline;text-decoration-color:var(--a);text-underline-offset:5px}
 .voltar-pc{display:none}
-.lado nav a.voltar-cel{color:var(--t);padding-right:14px;margin-right:-6px;border-right:1px solid #45483E}
 .b-pc{display:none}
-@media(min-width:1000px){.voltar-pc{display:block;font-size:14px;margin-bottom:-16px}.lado nav a.voltar-cel{display:none}.b-pc{display:inline}.b-cel{display:none}}
+@media(min-width:1000px){.voltar-pc{display:block;font-size:14px;margin-bottom:-16px}.cr-rod .voltar-cel{display:none}.b-pc{display:inline}.b-cel{display:none}}
 /* Currículo: no fim da página, o botão da barra lateral sai pela esquerda e a linha do contato
    se preenche de verde da esquerda para a direita, com o texto entrando junto (classes trocadas no comum.js). */
 .lado .acoes .bt.cv-fora{visibility:hidden}
@@ -200,7 +213,7 @@
 .cr .cont-l .cv-l a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--a);transform:scaleX(0);transform-origin:left}
 .cr .cont-l .cv-l.cv-on a{color:var(--f);padding-left:16px;padding-right:16px}
 .cr .cont-l .cv-l.cv-on a::before{transform:none}
-.cr .cont-l .cv-l.cv-on a span:first-child,.cr .cont-l .cv-l.cv-on .st{color:var(--f)}
+.cr .cont-l .cv-l.cv-on a>span:first-child,.cr .cont-l .cv-l.cv-on .st{color:var(--f)}
 .cr .cont-l .cv-l.cv-on .tl{background-image:linear-gradient(var(--f),var(--f))}
 @media(prefers-reduced-motion:no-preference){
   .lado .acoes .bt{transition:color .3s var(--e),transform .24s var(--e) .1s,opacity .24s .1s,visibility 0s .1s}
@@ -210,3 +223,68 @@
   .cr .cont-l .cv-l a,.cr .cont-l .cv-l a span,.cr .cont-l .cv-l .st{transition:color .16s,padding .18s var(--e),transform .3s var(--e)}
   .cr .cont-l .cv-l.cv-on a,.cr .cont-l .cv-l.cv-on a span,.cr .cont-l .cv-l.cv-on .st{transition:color .22s .14s,padding .34s var(--e) .06s,transform .3s var(--e)}
 }
+
+/* foco do teclado: o canto cortado (clip-path) escondia o contorno de fora; aqui ele vai para dentro */
+.bt:focus-visible,.crs summary:focus-visible,.lang a[aria-current]:focus-visible{outline-color:var(--f);outline-offset:-5px}
+.lang a:focus-visible,.lado-bt:focus-visible,.cr .cont-l .cv-l a:focus-visible{outline-offset:-4px}
+.cr .cont-l .cv-l.cv-on a:focus-visible{outline-color:var(--f)}
+.nq{white-space:nowrap}
+
+/* ===== celular e tablet (até 999px) ===== */
+@media(max-width:999px){
+  /* topo: a linha do nome sobe com a página e só as seções ficam presas (45px em vez de 96px) */
+  .lado{top:-56px;gap:0 10px;padding:0 20px;flex-wrap:wrap}
+  .lado>*{flex:none}
+  .lado .marca,.lado .id,.lado .lang,.lado .acoes{height:56px;display:flex;align-items:center}
+  .lado .lang{height:44px;align-items:stretch}.lado .lang a{display:flex;align-items:center;padding:0 12px}
+  .lado .acoes .bt{min-height:44px}
+  .lado nav{justify-content:space-between;gap:0;margin:0 -5px;width:calc(100% + 10px);font-size:clamp(13px,3.9vw,16px)}
+  .lado nav a{padding:0 5px;line-height:44px;background:none}
+  .cr main section{scroll-margin-top:0}
+
+  .cr-sec{padding-top:64px}
+  .cab{padding-bottom:24px}
+  .cr-hero{gap:24px;padding:32px 0 0}
+  .mono{margin-bottom:12px}
+  .cr-hero .apoio{margin-top:16px;font-size:17px;line-height:1.5}
+  .cr-hero .cta{margin-top:24px}
+  .cr .cta{gap:4px 20px}.cr .cta .lk{padding:10px 0}
+  .nums{gap:8px 32px;padding-top:16px}
+  .nums div{display:flex;align-items:baseline;gap:10px}.nums dt{font-size:40px;margin:0}.nums dd{margin:0}
+  .faixa{gap:6px}.faixa li{font-size:13px;padding:5px 10px}
+
+  .sub{margin-top:0;padding:12px 0 0}
+  .cc{gap:16px;padding:16px 0 40px}
+  .cc h4{font-size:34px;margin-top:4px}.cc .tipo{margin-top:4px;line-height:1.4}
+  .cc .res{font-size:17px;line-height:1.5}.chips{margin-top:12px}
+  .cc-i .cel{right:0}
+  .det div{display:block;padding:10px 0}.det dt{margin-bottom:2px}
+  .nota{font-size:15px;line-height:1.45;margin:8px 0 12px}
+
+  .stk{gap:24px}.stk h3{padding-bottom:8px}.stk li{padding:9px 0;line-height:1.4}
+
+  .cr .grande{font-size:20px;line-height:1.3;margin-bottom:24px}
+  .cr .esc{gap:12px}
+  .cr .col{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px;padding:18px 20px 8px}
+  .cr .col::before{font-size:44px;margin:0}.cr .col h3{font-size:24px;margin:0}
+  .cr .col ul{grid-column:1/-1;margin-top:14px}
+  .cr .col li{padding:10px 0 10px 18px;font-size:16px;line-height:1.4;max-width:none}
+
+  .cr-sobre{gap:24px}.cr-sobre p{font-size:17px}.cr-sobre p:first-of-type{font-size:19px}
+  .cr .fts{margin-top:24px}.cr .fts div{padding:10px 0;align-items:center}
+  .cr .crs summary{min-height:44px}
+  .cr .anos li{gap:16px;padding:12px 0;font-size:17px;line-height:1.4}.cr .anos b{font-size:44px}
+
+  .cr-cont-g{gap:16px;padding:24px 20px}
+  .cr .cr-cont-g .grande{font-size:26px;line-height:1.12;margin:0;padding-right:16px}.cr-cont-t .cta{margin-top:20px}.lk-dup{display:none}
+  .cr .cont-l a{display:block;position:relative;padding:10px 32px 10px 0;font-size:17px;line-height:1.4}
+  .cr .cont-l a>span:first-child{font-size:14px}.cr .cont-l a>span{display:block}
+  .cr .cont-l a .tl{color:var(--t);font-size:17px;white-space:nowrap}
+  .cr .cont-l .st{position:absolute;right:4px;top:calc(50% - .7em)}
+  .cr .cont-l .cv-l.cv-on a .tl{color:var(--f)}.cr .cont-l .cv-l.cv-on a{padding-right:32px}.cr .cont-l .cv-l.cv-on .st{right:14px}
+  .cr-rod{padding:40px 0 32px}.cr-rod a{display:inline-block;padding:8px 0}
+}
+/* no celular o print do topo sairia repetido: o mesmo print abre o primeiro projeto */
+@media(max-width:699px){.cr-hero .hero-i{display:none}}
+@media(min-width:700px) and (max-width:999px){.cr .esc{grid-template-columns:1fr}.hero-i{max-width:560px}.cc-i{max-width:600px}}
+@media(max-width:345px){.lado{gap:0 8px}.lado .nm{font-size:12px}.lado .xm{width:26px;height:23px}.lado .lang a{padding:0 8px}.lado .acoes .bt{padding-inline:8px;font-size:13px}.lado nav a{padding:0 3px}.cr .cont-l a .tl{font-size:15px}.cr-hero h1{font-size:36px}.cr .cab h2{font-size:42px}.cr .fts div{grid-template-columns:4.5em 1fr;gap:10px}.cr .crs summary{padding-inline:10px;font-size:16px}}

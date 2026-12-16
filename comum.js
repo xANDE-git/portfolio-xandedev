@@ -31,11 +31,12 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.classList.remove('on'); });
-      var a = mapa[e.target.id]; if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      links.forEach(function (a) { a.classList.remove('on'); a.removeAttribute('aria-current'); });
+      var a = mapa[e.target.id]; if (a) { a.classList.add('on'); a.setAttribute('aria-current', 'true'); var n = a.parentNode; n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; /* só rola a faixa do menu: scrollIntoView parava a rolagem da página no meio */ }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   Object.keys(mapa).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  var topo = document.querySelector('.cr-hero'); if (topo) io.observe(topo); // no topo, nenhuma seção fica marcada
 })();
 
 // /carreira/: botão que recolhe e abre a barra lateral (lembra a escolha neste navegador).
@@ -66,4 +67,14 @@
     li.classList.toggle('cv-on', v);
     bt.classList.toggle('cv-fora', v);
   }, { threshold: .6 }).observe(li);
+})();
+
+// /carreira/: "Detalhes técnicos" começa fechado no celular e aberto no computador.
+(function () {
+  var ds = document.querySelectorAll('.mais');
+  if (!ds.length) return;
+  var mq = window.matchMedia('(min-width:1000px)');
+  function ajusta() { ds.forEach(function (d) { d.open = mq.matches; }); }
+  ajusta();
+  mq.addEventListener('change', ajusta);
 })();

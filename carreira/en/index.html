@@ -25,7 +25,7 @@
 <script src="../../comum.js" defer></script>
 </head>
 <body class="pg-dev cr">
-<div class="lang lang-pc" role="group" aria-label="Language / Idioma"><a href="/carreira/" lang="pt-BR" hreflang="pt-BR" aria-label="Português"><span class="lg-l">Português</span><span class="lg-s" aria-hidden="true">PT</span></a><a href="/carreira/en/" lang="en" hreflang="en" aria-current="true" aria-label="English"><span class="lg-l">English</span><span class="lg-s" aria-hidden="true">EN</span></a></div>
+<div class="lang lang-pc" role="group" aria-label="Language / Idioma"><a href="/carreira/" lang="pt-BR" hreflang="pt-BR" aria-label="PT, Português"><span class="lg-l">Português</span><span class="lg-s" aria-hidden="true">PT</span></a><a href="/carreira/en/" lang="en" hreflang="en" aria-current="true" aria-label="EN, English"><span class="lg-l">English</span><span class="lg-s" aria-hidden="true">EN</span></a></div>
 <a class="pular" href="#projetos">Skip to projects</a>
 <button class="lado-bt" type="button" aria-controls="lado" aria-expanded="true" aria-label="Collapse the sidebar"><span aria-hidden="true">‹</span></button>
 <aside class="lado" id="lado">
@@ -35,9 +35,9 @@
     <p class="nm">Alexandre <span>Martins</span></p>
     <p class="cargo">Web developer · IT student<br>Associate Degree in Software Development, 3rd semester · Belo Horizonte area, Brazil</p>
   </div>
-  <nav aria-label="Sections"><a class="voltar voltar-cel" href="/"><i aria-hidden="true">←</i>Portfolio (PT)</a><a href="#projetos">Projects</a><a href="#stack">Stack</a><a href="#processo">How I work</a><a href="#sobre">About</a><a href="#contato">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#projetos">Projects</a><a href="#stack">Stack</a><a href="#processo">How I work</a><a href="#sobre">About</a><a href="#contato">Contact</a></nav>
   <p class="disp"><i aria-hidden="true"></i>Open to internships</p>
-  <div class="lang lang-cel" role="group" aria-label="Language / Idioma"><a href="/carreira/" lang="pt-BR" hreflang="pt-BR" aria-label="Português"><span class="lg-l">Português</span><span class="lg-s" aria-hidden="true">PT</span></a><a href="/carreira/en/" lang="en" hreflang="en" aria-current="true" aria-label="English"><span class="lg-l">English</span><span class="lg-s" aria-hidden="true">EN</span></a></div>
+  <div class="lang lang-cel" role="group" aria-label="Language / Idioma"><a href="/carreira/" lang="pt-BR" hreflang="pt-BR" aria-label="PT, Português"><span class="lg-l">Português</span><span class="lg-s" aria-hidden="true">PT</span></a><a href="/carreira/en/" lang="en" hreflang="en" aria-current="true" aria-label="EN, English"><span class="lg-l">English</span><span class="lg-s" aria-hidden="true">EN</span></a></div>
   <div class="acoes">
     <a class="bt" href="../../curriculo-alexandre-martins-en.pdf" target="_blank" rel="noopener"><span class="b-pc">Résumé (PDF)</span><span class="b-cel">CV PDF</span></a>
     <p class="redes"><a href="https://github.com/xANDE-git" target="_blank" rel="noopener">GitHub <span class="st" aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/alexandre-martins-da-costa-883031313" target="_blank" rel="noopener">LinkedIn <span class="st" aria-hidden="true">↗</span></a></p>
@@ -52,7 +52,7 @@
       <p class="apoio">Front-end in HTML, CSS and JavaScript, an API on Cloudflare and a SQL database. I develop with AI, using Claude Code, and I am accountable for the code that goes live.</p>
       <p class="cta"><a class="bt" href="#projetos">See the projects</a><a class="lk" href="https://github.com/xANDE-git" target="_blank" rel="noopener">Code on GitHub <span class="st" aria-hidden="true">↗</span></a></p>
     </div>
-    <div class="hero-i" aria-hidden="true"><span class="qd pc"><img src="../../img/cbm-pc.webp" width="1440" height="900" alt="" fetchpriority="high"></span><span class="qd cel"><img src="../../img/tz-cel.webp" width="780" height="1688" alt="" loading="lazy"></span></div>
+    <div class="hero-i" aria-hidden="true"><span class="qd pc"><img src="../../img/cbm-pc.webp" srcset="../../img/cbm-pc-800.webp 800w, ../../img/cbm-pc.webp 1440w" sizes="(min-width:1200px) 50vw, 100vw" width="1440" height="900" alt="" fetchpriority="high"></span><span class="qd cel"><img src="../../img/tz-cel-360.webp" width="780" height="1688" alt="" loading="lazy"></span></div>
     <dl class="nums"><div><dt>3</dt><dd>client projects</dd></div><div><dt>6</dt><dd>live demo sites</dd></div></dl>
     <ul class="faixa" aria-label="Technologies I use"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SQL</li><li>REST API</li><li>Git and GitHub</li><li>Claude Code</li></ul>
   </section>
@@ -62,109 +62,129 @@
     <h3 class="sub rv">Client projects</h3>
     
       <article class="cc rv" id="cbm">
-        <div class="cc-t">
+        <div class="cc-h">
           <p class="idx"><i>/</i>01 · client project · paid client, in testing</p>
-          <h3>CBM Parts</h3>
+          <h4>CBM Parts</h4>
           <p class="tipo">Web app · auto parts catalog with admin panel</p>
-          <p class="res">Catalog with search by make, model and year, a page for each part and a login-protected panel where the owner adds and edits parts. Parts are stored in a database. Price and availability are agreed over WhatsApp, as the owner asked.</p>
-          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>REST API</li><li>SQL database (D1)</li><li>Cloudflare</li></ul>
-          <dl class="det"><div><dt>Back-end</dt><dd>Own API for parts, categories, login and photos, running on Cloudflare.</dd></div><div><dt>Database</dt><dd>SQL database with 8 tables and search by make, model and year.</dd></div><div><dt>Login</dt><dd>Admin panel with a hashed password and a secure session.</dd></div></dl>
-          <p class="lks"><a class="lk" href="https://cbm-parts-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Open the catalog <span class="st" aria-hidden="true">↗</span></a></p>
         </div>
         <a class="cc-i" href="https://cbm-parts-prototipo-xandedev.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="qd pc"><img src="../../img/cbm-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
-          <span class="qd cel"><img src="../../img/cbm-cel.webp" width="780" height="1688" alt="" loading="lazy"></span>
+          <span class="qd pc"><img src="../../img/cbm-pc.webp" srcset="../../img/cbm-pc-800.webp 800w, ../../img/cbm-pc.webp 1440w" sizes="(min-width:1200px) 50vw, 100vw" width="1440" height="900" alt="" loading="lazy"></span>
+          <span class="qd cel"><img src="../../img/cbm-cel-360.webp" width="780" height="1688" alt="" loading="lazy"></span>
         </a>
+        <div class="cc-b">
+          <p class="res">Catalog with search by make, model and year, a page for each part and a login-protected panel where the owner adds and edits parts. Parts are stored in a database. Price and availability are agreed over WhatsApp, as the owner asked.</p>
+          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>REST API</li><li>SQL database (D1)</li><li>Cloudflare</li></ul>
+          <p class="lks"><a class="lk" href="https://cbm-parts-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Open the catalog <span class="st" aria-hidden="true">↗</span></a></p>
+          <details class="mais"><summary>Technical details</summary>
+            
+            <dl class="det"><div><dt>Back-end</dt><dd>Own API for parts, categories, login and photos, running on Cloudflare.</dd></div><div><dt>Database</dt><dd>SQL database with 8 tables and search by make, model and year.</dd></div><div><dt>Login</dt><dd>Admin panel with a hashed password and a secure session.</dd></div></dl>
+          </details>
+        </div>
       </article>
       <article class="cc rv" id="jenifer">
-        <div class="cc-t">
+        <div class="cc-h">
           <p class="idx"><i>/</i>02 · client project · paid client, delivered</p>
-          <h3>Jenifer Costa</h3>
+          <h4>Jenifer Costa</h4>
           <p class="tipo">Web app · journalist portfolio with admin panel</p>
-          <p class="res">A page with featured work, articles by year and experience, rendered by the server from the database. In a login-protected panel she adds and edits her work; pasting an article link fills in the title, date, outlet and image.</p>
-          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>REST API</li><li>SQL database (D1)</li><li>Cloudflare</li></ul>
-          <dl class="det"><div><dt>Back-end</dt><dd>The page is rendered on the server on every visit; changes made in the panel go live within 1 minute.</dd></div><div><dt>Admin panel</dt><dd>Fetches an article’s details from its link and resizes images before upload.</dd></div><div><dt>Security</dt><dd>Hashed password, lockout after 5 failed attempts, protection against forged requests and automated tests.</dd></div></dl>
-          <p class="lks"><a class="lk" href="https://jenosta.pages.dev" target="_blank" rel="noopener">View the site <span class="st" aria-hidden="true">↗</span></a></p>
         </div>
         <a class="cc-i" href="https://jenosta.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="qd pc"><img src="../../img/jenifer-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
-          <span class="qd cel"><img src="../../img/jenifer-cel.webp" width="780" height="1688" alt="" loading="lazy"></span>
+          <span class="qd pc"><img src="../../img/jenifer-pc.webp" srcset="../../img/jenifer-pc-800.webp 800w, ../../img/jenifer-pc.webp 1440w" sizes="(min-width:1200px) 50vw, 100vw" width="1440" height="900" alt="" loading="lazy"></span>
+          <span class="qd cel"><img src="../../img/jenifer-cel-360.webp" width="780" height="1688" alt="" loading="lazy"></span>
         </a>
+        <div class="cc-b">
+          <p class="res">A page with featured work, articles by year and experience, rendered by the server from the database. In a login-protected panel she adds and edits her work; pasting an article link fills in the title, date, outlet and image.</p>
+          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>REST API</li><li>SQL database (D1)</li><li>Cloudflare</li></ul>
+          <p class="lks"><a class="lk" href="https://jenosta.pages.dev" target="_blank" rel="noopener">View the site <span class="st" aria-hidden="true">↗</span></a></p>
+          <details class="mais"><summary>Technical details</summary>
+            
+            <dl class="det"><div><dt>Back-end</dt><dd>The page is rendered on the server on every visit; changes made in the panel go live within 1 minute.</dd></div><div><dt>Admin panel</dt><dd>Fetches an article’s details from its link and resizes images before upload.</dd></div><div><dt>Security</dt><dd>Hashed password, lockout after 5 failed attempts, protection against forged requests and automated tests.</dd></div></dl>
+          </details>
+        </div>
       </article>
       <article class="cc rv" id="tz">
-        <div class="cc-t">
+        <div class="cc-h">
           <p class="idx"><i>/</i>03 · client project · in exchange for services</p>
-          <h3>Barbearia TZ</h3>
+          <h4>Barbearia TZ</h4>
           <p class="tipo">One-page site · barbershop in São José da Lapa</p>
-          <p class="res">Three visual versions of the same site, with a price list, opening hours with today highlighted, and buttons to book through the app or WhatsApp.</p>
-          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local SEO</li></ul>
-          <dl class="det"><div><dt>Front-end</dt><dd>Three visual styles on the same base, no framework.</dd></div><div><dt>JavaScript</dt><dd>Highlights today's opening hours and opens WhatsApp with the message ready.</dd></div><div><dt>Local SEO</dt><dd>Structured data so Google can show the barbershop in search.</dd></div></dl>
-          <p class="lks"><a class="lk" href="https://barbeariatz.com.br/" target="_blank" rel="noopener">View the site <span class="st" aria-hidden="true">↗</span></a><span class="outras">Versions: <a href="https://barbearia-tz-clube-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Clube</a>, <a href="https://barbearia-tz-tradicao-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Tradição</a>, <a href="https://barbearia-tz-raio-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Raio</a></span></p>
         </div>
         <a class="cc-i" href="https://barbeariatz.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="qd pc"><img src="../../img/tz-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
-          <span class="qd cel"><img src="../../img/tz-cel.webp" width="780" height="1688" alt="" loading="lazy"></span>
+          <span class="qd pc"><img src="../../img/tz-pc.webp" srcset="../../img/tz-pc-800.webp 800w, ../../img/tz-pc.webp 1440w" sizes="(min-width:1200px) 50vw, 100vw" width="1440" height="900" alt="" loading="lazy"></span>
+          <span class="qd cel"><img src="../../img/tz-cel-360.webp" width="780" height="1688" alt="" loading="lazy"></span>
         </a>
+        <div class="cc-b">
+          <p class="res">Three visual versions of the same site, with a price list, opening hours with today highlighted, and buttons to book through the app or WhatsApp.</p>
+          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local SEO</li></ul>
+          <p class="lks"><a class="lk" href="https://barbeariatz.com.br/" target="_blank" rel="noopener">View the site <span class="st" aria-hidden="true">↗</span></a><span class="outras">Versions: <a href="https://barbearia-tz-clube-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Clube</a> <a href="https://barbearia-tz-tradicao-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Tradição</a> <a href="https://barbearia-tz-raio-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Raio</a></span></p>
+          <details class="mais"><summary>Technical details</summary>
+            
+            <dl class="det"><div><dt>Front-end</dt><dd>Three visual styles on the same base, no framework.</dd></div><div><dt>JavaScript</dt><dd>Highlights today's opening hours and opens WhatsApp with the message ready.</dd></div><div><dt>Local SEO</dt><dd>Structured data so Google can show the barbershop in search.</dd></div></dl>
+          </details>
+        </div>
       </article>
-    <h3 class="sub rv">Own project, in daily use</h3>
+    <h3 class="sub rv">Own project</h3>
       <article class="cc rv" id="atlas">
-        <div class="cc-t">
-          <p class="idx"><i>/</i>04 · own project · in daily use</p>
-          <h3>Atlas</h3>
+        <div class="cc-h">
+          <p class="idx"><i>/</i>04 · in daily use</p>
+          <h4>Atlas</h4>
           <p class="tipo">Own tool · WhatsApp outreach dashboard</p>
-          <p class="res">A tool I use every day. It is a dashboard that shows who to contact now, ordered by which businesses are open at the moment. The conversation script is tailored to each business, and the dashboard opens WhatsApp in one click and records the result of every contact. It also holds the catalog of sites I have built, a library of designs and demo videos to send on WhatsApp. I made a point of giving it a look that matches my portfolio. It started as a simple list and grew with my own use.</p>
-          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Chrome (CDP)</li><li>ffmpeg</li></ul>
-          <dl class="det"><div><dt>Dashboard</dt><dd>A single page, no framework, that reads and writes contacts in real time in the claude.ai database.</dd></div><div><dt>Script</dt><dd>Outreach texts are built in the browser from what I know about each business (trade, city, Google rating). Every text can be edited and is saved.</dd></div><div><dt>Videos</dt><dd>A script records the site scrolling with Chrome and ffmpeg, and a Node server opens Explorer with the video selected.</dd></div><div><dt>Authorship</dt><dd>I decide what it does and use it every day. The code was generated with Claude Code.</dd></div></dl>
-          <p class="lks"><a class="lk" href="https://github.com/xANDE-git/atlas" target="_blank" rel="noopener">View the code on GitHub <span class="st" aria-hidden="true">↗</span></a></p>
         </div>
         <a class="cc-i" href="https://github.com/xANDE-git/atlas" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <span class="qd pc"><img src="../../img/atlas-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
-          <span class="qd cel"><img src="../../img/atlas-cel.webp" width="780" height="1688" alt="" loading="lazy"></span>
+          <span class="qd pc"><img src="../../img/atlas-pc.webp" srcset="../../img/atlas-pc-800.webp 800w, ../../img/atlas-pc.webp 1440w" sizes="(min-width:1200px) 50vw, 100vw" width="1440" height="900" alt="" loading="lazy"></span>
+          <span class="qd cel"><img src="../../img/atlas-cel-360.webp" width="780" height="1688" alt="" loading="lazy"></span>
         </a>
+        <div class="cc-b">
+          <p class="res">A tool I use every day. It is a dashboard that shows who to contact now, ordered by which businesses are open at the moment. The conversation script is tailored to each business, and the dashboard opens WhatsApp in one click and records the result of every contact.</p>
+          <ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Chrome (CDP)</li><li>ffmpeg</li></ul>
+          <p class="lks"><a class="lk" href="https://github.com/xANDE-git/atlas" target="_blank" rel="noopener">View the code on GitHub <span class="st" aria-hidden="true">↗</span></a></p>
+          <details class="mais"><summary>Technical details</summary>
+            <p class="resto">It also holds the catalog of sites I have built, a library of designs and demo videos to send on WhatsApp. I made a point of giving it a look that matches my portfolio. It started as a simple list and grew with my own use.</p>
+            <dl class="det"><div><dt>Dashboard</dt><dd>A single page, no framework, that reads and writes contacts in real time in the claude.ai database.</dd></div><div><dt>Script</dt><dd>Outreach texts are built in the browser from what I know about each business (trade, city, Google rating). Every text can be edited and is saved.</dd></div><div><dt>Videos</dt><dd>A script records the site scrolling with Chrome and ffmpeg, and a Node server opens Explorer with the video selected.</dd></div><div><dt>Authorship</dt><dd>I decide what it does and use it every day. The code was generated with Claude Code.</dd></div></dl>
+          </details>
+        </div>
       </article>
     <h3 class="sub rv">Demo sites</h3>
     <p class="nota rv">Fictional businesses. I made them to study and to show business owners how their page could look. Names, phone numbers, addresses and ratings were invented just for the demonstration. All built with HTML, CSS and JavaScript, no framework.</p>
     <div class="prs">
       <article class="pr rv">
         <p class="idx"><i>/</i>05</p>
-        <div class="pr-n"><h3><a href="../../projetos/dedetimax/" target="_blank" rel="noopener">DedetiMax</a></h3><p>Pest control</p></div>
-        <div class="pr-d"><p>Page with a photo on the first screen, services by type of pest, company credentials and quotes through WhatsApp.</p><ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local SEO</li></ul></div>
-        <span class="qd pr-i" aria-hidden="true"><img src="../../img/dedetimax-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
+        <div class="pr-n"><h4><a href="../../projetos/dedetimax/" target="_blank" rel="noopener">DedetiMax</a></h4><p>Pest control</p></div>
+        <div class="pr-d"><p>Page with a photo on the first screen, services by type of pest, company credentials and quotes through WhatsApp.</p><ul class="chips" aria-label="Technologies"><li>Local SEO</li></ul></div>
+        <span class="qd pr-i" aria-hidden="true"><img src="../../img/dedetimax-pc.webp" srcset="../../img/dedetimax-pc-800.webp 800w, ../../img/dedetimax-pc.webp 1440w" sizes="240px" width="1440" height="900" alt="" loading="lazy"></span>
         <p class="pr-s" aria-hidden="true">View <span class="st" aria-hidden="true">↗</span></p>
       </article>
       <article class="pr rv">
         <p class="idx"><i>/</i>06</p>
-        <div class="pr-n"><h3><a href="../../projetos/papel-prosa/" target="_blank" rel="noopener">Papel Prosa</a></h3><p>Stationery and personalized gifts</p></div>
-        <div class="pr-d"><p>A test where the visitor types a name, sees the finished label and sends the order through WhatsApp.</p><ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Live preview</li></ul></div>
-        <span class="qd pr-i" aria-hidden="true"><img src="../../img/papel-prosa-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
+        <div class="pr-n"><h4><a href="../../projetos/papel-prosa/" target="_blank" rel="noopener">Papel Prosa</a></h4><p>Stationery and personalized gifts</p></div>
+        <div class="pr-d"><p>A test where the visitor types a name, sees the finished label and sends the order through WhatsApp.</p><ul class="chips" aria-label="Technologies"><li>Live preview</li></ul></div>
+        <span class="qd pr-i" aria-hidden="true"><img src="../../img/papel-prosa-pc.webp" srcset="../../img/papel-prosa-pc-800.webp 800w, ../../img/papel-prosa-pc.webp 1440w" sizes="240px" width="1440" height="900" alt="" loading="lazy"></span>
         <p class="pr-s" aria-hidden="true">View <span class="st" aria-hidden="true">↗</span></p>
       </article>
       <article class="pr rv">
         <p class="idx"><i>/</i>07</p>
-        <div class="pr-n"><h3><a href="../../projetos/lume-vidros/" target="_blank" rel="noopener">Lume Vidros</a></h3><p>Glass shop</p></div>
-        <div class="pr-d"><p>Page with a large photo on the first screen, products with their own quote button, service list, projects, Google rating and WhatsApp.</p><ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local SEO</li></ul></div>
-        <span class="qd pr-i" aria-hidden="true"><img src="../../img/lume-vidros-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
+        <div class="pr-n"><h4><a href="../../projetos/lume-vidros/" target="_blank" rel="noopener">Lume Vidros</a></h4><p>Glass shop</p></div>
+        <div class="pr-d"><p>Page with a large photo on the first screen, products with their own quote button, service list, projects, Google rating and WhatsApp.</p><ul class="chips" aria-label="Technologies"><li>Local SEO</li></ul></div>
+        <span class="qd pr-i" aria-hidden="true"><img src="../../img/lume-vidros-pc.webp" srcset="../../img/lume-vidros-pc-800.webp 800w, ../../img/lume-vidros-pc.webp 1440w" sizes="240px" width="1440" height="900" alt="" loading="lazy"></span>
         <p class="pr-s" aria-hidden="true">View <span class="st" aria-hidden="true">↗</span></p>
       </article>
       <article class="pr rv">
         <p class="idx"><i>/</i>08</p>
-        <div class="pr-n"><h3><a href="../../projetos/alto-giro/" target="_blank" rel="noopener">Alto Giro</a></h3><p>Auto repair shop</p></div>
-        <div class="pr-d"><p>Service list and a button that opens WhatsApp already asking for the car model and the service.</p><ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local SEO</li></ul></div>
-        <span class="qd pr-i" aria-hidden="true"><img src="../../img/alto-giro-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
+        <div class="pr-n"><h4><a href="../../projetos/alto-giro/" target="_blank" rel="noopener">Alto Giro</a></h4><p>Auto repair shop</p></div>
+        <div class="pr-d"><p>Service list and a button that opens WhatsApp already asking for the car model and the service.</p><ul class="chips" aria-label="Technologies"><li>Local SEO</li></ul></div>
+        <span class="qd pr-i" aria-hidden="true"><img src="../../img/alto-giro-pc.webp" srcset="../../img/alto-giro-pc-800.webp 800w, ../../img/alto-giro-pc.webp 1440w" sizes="240px" width="1440" height="900" alt="" loading="lazy"></span>
         <p class="pr-s" aria-hidden="true">View <span class="st" aria-hidden="true">↗</span></p>
       </article>
       <article class="pr rv">
         <p class="idx"><i>/</i>09</p>
-        <div class="pr-n"><h3><a href="../../projetos/mi-au/" target="_blank" rel="noopener">Mi.Au</a></h3><p>Pet shop</p></div>
-        <div class="pr-d"><p>Page with services, hours, address and a button that opens WhatsApp with the booking message ready.</p><ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local SEO</li></ul></div>
-        <span class="qd pr-i" aria-hidden="true"><img src="../../img/mi-au-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
+        <div class="pr-n"><h4><a href="../../projetos/mi-au/" target="_blank" rel="noopener">Mi.Au</a></h4><p>Pet shop</p></div>
+        <div class="pr-d"><p>Page with services, hours, address and a button that opens WhatsApp with the booking message ready.</p><ul class="chips" aria-label="Technologies"><li>Local SEO</li></ul></div>
+        <span class="qd pr-i" aria-hidden="true"><img src="../../img/mi-au-pc.webp" srcset="../../img/mi-au-pc-800.webp 800w, ../../img/mi-au-pc.webp 1440w" sizes="240px" width="1440" height="900" alt="" loading="lazy"></span>
         <p class="pr-s" aria-hidden="true">View <span class="st" aria-hidden="true">↗</span></p>
       </article>
       <article class="pr rv">
         <p class="idx"><i>/</i>10</p>
-        <div class="pr-n"><h3><a href="../../projetos/doce-forno/" target="_blank" rel="noopener">Doce Forno</a></h3><p>Bakery</p></div>
-        <div class="pr-d"><p>Page with the cake of the day, a menu filterable by category, how to order, and a WhatsApp button with the order already written. Blocks appear gradually as you scroll.</p><ul class="chips" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Local SEO</li></ul></div>
-        <span class="qd pr-i" aria-hidden="true"><img src="../../img/doce-forno-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
+        <div class="pr-n"><h4><a href="../../projetos/doce-forno/" target="_blank" rel="noopener">Doce Forno</a></h4><p>Bakery</p></div>
+        <div class="pr-d"><p>Page with the cake of the day, a menu filterable by category, how to order, and a WhatsApp button with the order already written. Blocks appear gradually as you scroll.</p><ul class="chips" aria-label="Technologies"><li>Local SEO</li></ul></div>
+        <span class="qd pr-i" aria-hidden="true"><img src="../../img/doce-forno-pc.webp" srcset="../../img/doce-forno-pc-800.webp 800w, ../../img/doce-forno-pc.webp 1440w" sizes="240px" width="1440" height="900" alt="" loading="lazy"></span>
         <p class="pr-s" aria-hidden="true">View <span class="st" aria-hidden="true">↗</span></p>
       </article>
     </div>
@@ -200,7 +220,7 @@
   <section class="cr-sec cr-cont" id="contato" aria-labelledby="t-cont">
     <div class="cab rv"><h2 id="t-cont">Contact</h2></div>
     <div class="cr-cont-g">
-      <div class="cr-cont-t rv"><p class="grande">Want to know more? Message me on WhatsApp or LinkedIn, or send an email.</p><p class="cta"><a class="bt" href="mailto:xandemartinscosta@gmail.com">Send an email</a><a class="lk" href="https://www.linkedin.com/in/alexandre-martins-da-costa-883031313" target="_blank" rel="noopener">LinkedIn <span class="st" aria-hidden="true">↗</span></a></p></div>
+      <div class="cr-cont-t rv"><p class="grande">Want to know more? Message me on WhatsApp or LinkedIn, or send an email.</p><p class="cta"><a class="bt" href="mailto:xandemartinscosta@gmail.com">Send an email</a><a class="lk lk-dup" href="https://www.linkedin.com/in/alexandre-martins-da-costa-883031313" target="_blank" rel="noopener">LinkedIn <span class="st" aria-hidden="true">↗</span></a></p></div>
       <ul class="cont-l rv">
         <li><a href="mailto:xandemartinscosta@gmail.com"><span>Email</span><span><span class="tl">xandemartinscosta@gmail.com</span> <span class="st" aria-hidden="true">↗</span></span></a></li>
         <li><a href="https://www.linkedin.com/in/alexandre-martins-da-costa-883031313" target="_blank" rel="noopener"><span>LinkedIn</span><span><span class="tl">Alexandre Martins da Costa</span> <span class="st" aria-hidden="true">↗</span></span></a></li>
@@ -213,7 +233,7 @@
 
   <footer class="cr-rod">
     <p>Updated December 2026. © Alexandre Martins da Costa</p>
-    
+    <p class="voltar-cel"><a href="/">← Portfolio (PT)</a></p>
   </footer>
 </main>
 </body>
