@@ -1,7 +1,6 @@
 // Único JavaScript do site: links do WhatsApp, teste de nome e cor, botão fixo e entrada das seções.
 
-// PENDÊNCIA: número de WhatsApp do negócio ainda não foi informado. Formato: 55 + DDD + número, só dígitos.
-const ZAP = "";
+const ZAP = "5531900000000";
 const MENSAGEM = "Olá, Papel Prosa! Vim pelo site e gostaria de fazer um pedido.";
 
 function ligaZap(link, texto) {

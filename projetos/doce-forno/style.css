@@ -205,7 +205,7 @@ a { color: inherit; }
 .destaque-foto img, .historia-grade img, .b-foto img, .b-chef img, .prod img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .destaque-foto:hover img, .historia-grade img:hover { transform: scale(1.03); }
 .prod:hover img { transform: scale(1.04); }
-.b-foto, .b-chef, .prod img, .destaque-foto, .historia-grade img { overflow: hidden; }
+.b-foto, .b-chef, .prod img, .historia-grade img { overflow: hidden; }
 html.js .rev:not(.in) { opacity: 0; }
 html.js .rev.in { animation: entra .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) backwards; }
 

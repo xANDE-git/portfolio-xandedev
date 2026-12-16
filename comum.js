@@ -43,11 +43,11 @@
 (function () {
   var b = document.querySelector('.lado-bt');
   if (!b) return;
-  var raiz = document.body;
+  var raiz = document.body, en = document.documentElement.lang === 'en';
   function aplica(off) {
     raiz.classList.toggle('lado-off', off);
     b.setAttribute('aria-expanded', off ? 'false' : 'true');
-    b.setAttribute('aria-label', off ? 'Abrir a barra lateral' : 'Recolher a barra lateral');
+    b.setAttribute('aria-label', en ? (off ? 'Expand the sidebar' : 'Collapse the sidebar') : (off ? 'Abrir a barra lateral' : 'Recolher a barra lateral'));
   }
   try { aplica(localStorage.getItem('lado') === 'off'); } catch (e) {}
   b.addEventListener('click', function () {

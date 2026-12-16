@@ -93,7 +93,7 @@ figure{margin:0}
 .rodape{background:var(--preto);color:#C9CFD3;padding:64px var(--lado) 104px;display:grid;gap:32px;font-size:16px}
 .rodape .marca{color:#fff;margin-bottom:16px}
 .rodape p{max-width:46ch}
-.rodape a{display:block;padding:4px 0}
+.rodape a,.rodape div>span:not(.marca){display:block;padding:4px 0}
 .rodape a:hover{color:#fff}
 .credito{font-size:14px;opacity:.7}
 
