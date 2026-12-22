@@ -171,7 +171,7 @@ dt{color:var(--m);font-size:15px;font-weight:600;margin-bottom:8px}
   .grande{margin-bottom:104px}
   .sobre-t{grid-column:1/span 5}.anos{grid-column:7/span 6}
   .cont{margin-top:104px;padding:104px 0}.xg{right:-12%}
-  .cont-t{grid-column:1/span 7}.cont-l{grid-column:9/span 4;align-self:end}
+  .cont-t{grid-column:1/span 8}.cont-l{grid-column:9/span 4;align-self:end}
 }
 
 /* movimento: só transform e opacity */

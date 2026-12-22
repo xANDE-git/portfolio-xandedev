@@ -11,7 +11,7 @@ Site com a minha apresentação profissional, em português e inglês.
 | `/` | Página comercial: sites para pequenos negócios |
 | `/carreira/` | Apresentação de carreira em português |
 | `/carreira/en/` | Mesma apresentação em inglês |
-| `/projetos/<nome>/` | Páginas de projetos: alto-giro, dedetimax, espaco-kiara, mi-au, papel-prosa |
+| `/projetos/<nome>/` | Páginas de projetos: alto-giro, dedetimax, doce-forno, lume-vidros, mi-au, papel-prosa |
 
 Os currículos em PDF (português e inglês) estão na raiz.
 
@@ -21,4 +21,4 @@ Site estático: HTML, CSS e JavaScript puros, sem framework e sem build. As regr
 
 ## Como foi feito
 
-Desenvolvido por mim com apoio do Claude Code. Eu defini o conteúdo, a estrutura e as duas línguas, e revisei o que a IA gerou. Sou iniciante em código escrito à mão; o código é escrito com IA e eu respondo pelo que vai para o ar.
+Estou aprendendo a programar e construo sistemas com IA (Claude Code). Eu defini o conteúdo, a estrutura e as duas línguas, testo cada mudança e estudo o código gerado.
