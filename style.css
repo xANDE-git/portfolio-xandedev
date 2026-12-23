@@ -143,7 +143,7 @@ h1{font-stretch:125%;line-height:.86;font-size:min(11.7vw,9svh)}h1 span{display:
   .cli h3{font-size:clamp(40px,3.6vw,64px)}.tipo{margin:12px 0 16px}.acoes{margin-top:28px}
   .cab{grid-template-columns:1fr auto;align-items:end;gap:40px}
   .sobre{grid-template-columns:7fr 5fr;gap:40px;margin-top:104px;align-items:start}.sobre p{font-size:22px}
-  .cont{margin-top:168px;padding:104px 0}.xg{right:-8%}.cont-g{grid-template-columns:7fr 5fr;gap:40px;align-items:end}.cont h2{font-size:min(8.2vw,144px)}
+  .cont{margin-top:168px;padding:104px 0}.xg{right:-8%}
 }
 @media(min-width:1000px) and (max-width:1199px){.dm{flex-basis:300px}}
 @media(min-width:1200px){
@@ -169,7 +169,7 @@ h1{font-stretch:125%;line-height:.86;font-size:min(11.7vw,9svh)}h1 span{display:
   h1{font-size:clamp(56px,min(7.9vw,calc((100svh - 450px)/2.58)),190px)}
   .lugar{bottom:auto;height:min(84svh,58vw);width:min(42svh,29vw)}
   .cam-t{width:32vw}.cam-t h2{font-size:4.2vw}
-  .camadas li{width:150px}.camadas li b{font-size:17px;margin-top:-10px}.camadas li span{display:none}
+  .camadas li{width:192px}.camadas li b{font-size:17px;margin-top:-10px}.camadas li span{font-size:16px}
 }
 .sem3d .camadas li,.calmo .camadas li{width:auto}.calmo .camadas li span,.sem3d .camadas li span{display:block}
 @media(min-width:1000px){.sem3d #tela{height:76svh;inset:13svh 7vw auto auto}}
@@ -276,3 +276,37 @@ h1{font-stretch:125%;line-height:.86;font-size:min(11.7vw,9svh)}h1 span{display:
 
 /* abertura na tela do computador: o título vira duas linhas de ponta a ponta e o formulário fica na mesma altura da página */
 @media(min-width:1000px){:root{--ht:calc((100vw - 2*var(--mg))/14.6)}.tela-pc h1{font-size:var(--ht)}.tela-pc h1 span{width:max-content}.tela-pc h1 span+span{display:inline-block}.tela-pc .monta{align-self:center}.tela-pc .capa{padding-bottom:30px}}
+
+/* todos os textos à vista, também no celular */
+.camadas li span{color:#B9BAB1}
+@media(max-width:999px){html:not(.sem3d,.calmo) .camadas li{width:47vw}html:not(.sem3d,.calmo) .camadas li span{display:block;font-size:15px;line-height:1.25;margin-top:3px}}
+@media(min-width:600px) and (max-width:999px) and (min-height:521px){html:not(.sem3d,.calmo) .camadas li b{font-size:20px}html:not(.sem3d,.calmo) .camadas li span{font-size:17px}}
+
+/* contato: o formulário escreve a mensagem e a página montada na abertura volta aqui */
+.conta{display:grid;gap:22px;min-width:0}.conta fieldset{min-inline-size:0}.conta legend,.conta .rot{display:block;font-weight:600;font-size:18px;margin-bottom:10px;padding:0}.conta fieldset>div{display:flex;flex-wrap:wrap;gap:8px}
+#negocio2{appearance:none;width:100%;min-width:0;font:600 20px/1.2 Archivo,Arial,sans-serif;color:var(--f);background:var(--t);border:0;border-radius:0;padding:15px 16px;clip-path:var(--corte)}#negocio2::placeholder{color:#5E6056;opacity:1}
+.conta .chip span{border-color:var(--f);background:var(--a)}.conta .chip input:checked+span{background:var(--f);color:var(--a);border-color:var(--f)}.conta .chip input:focus-visible+span{outline-color:var(--f);outline-offset:2px}.conta #negocio2:focus-visible{outline-offset:-5px}
+@media(hover:hover){.conta .chip:hover span{background:#0E0F0C1f}.conta .chip:hover input:checked+span{background:var(--f)}}
+.balao{min-height:4.7em}#escreve.viva::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--f);vertical-align:-.2em;margin-left:2px}
+.volta{perspective:1100px;height:330px;margin-bottom:-6px;overflow:hidden;margin-inline:calc(var(--mg)*-1);padding-top:22px}
+.volta-p{position:relative;width:min(62vw,250px);margin-inline:auto;transform:translateY(var(--sobe,0)) rotateY(calc(-13deg + var(--gx,0)*26deg)) rotateX(calc(5deg - var(--gy,0)*14deg)) rotateZ(2.5deg);transform-style:preserve-3d}
+.volta canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 26px #0E0F0C55)}.volta.pc .volta-p{width:min(86vw,560px)}
+.selos b{position:absolute;background:var(--f);color:var(--a);font-size:14px;line-height:1.2;padding:9px 15px 9px 12px;--c:9px;clip-path:var(--corte);white-space:nowrap;opacity:0;transform:translateZ(50px) scale(.5)}
+.selos b.on{opacity:1;transform:translateZ(50px)}
+.selos b:nth-child(odd){right:72%}.selos b:nth-child(even){left:76%}
+.selos b:nth-child(1){top:9%}.selos b:nth-child(2){top:4%}.selos b:nth-child(3){top:23%}.selos b:nth-child(4){top:17%}.selos b:nth-child(5){top:36%}.selos b:nth-child(6){top:30%}
+@media(prefers-reduced-motion:no-preference){.volta-p{transition:transform .9s var(--e)}.js-v,.cont:not(.chegou) .volta-p{--sobe:60%}.selos b{transition:opacity .2s,transform .5s cubic-bezier(.3,1.6,.5,1)}.conta .chip span{transition:background-color .15s,color .15s}}
+@media(max-width:999px){.selos b{font-size:12.5px;padding:8px 13px 8px 10px}.selos b:nth-child(odd){right:auto;left:-20%}.selos b:nth-child(even){left:auto;right:-20%}}
+@media(min-width:1000px){
+  .cont{padding:88px 0 80px}.cont h2{font-size:min(7vw,124px);grid-column:1/-1;grid-row:1;position:relative;z-index:1}
+  .cont-g{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:72px;row-gap:40px;align-items:start}
+  .conta{grid-column:1;grid-row:2;gap:26px}.cont-m{grid-column:1;grid-row:3}.balao{min-height:3.8em}
+  .volta{grid-column:2;grid-row:1/4;height:auto;align-self:stretch;overflow:visible;margin:0;padding:0;position:relative}
+  .volta-p{position:absolute;top:min(13vw,220px);left:50%;margin-left:-190px;width:380px}.selos b:nth-child(even){left:auto;right:-14%}.volta.pc .volta-p{width:min(39vw,640px);left:auto;right:0;margin:0;top:min(19vw,320px)}
+  .selos b{font-size:17px;padding:12px 20px 12px 16px}
+}
+@media(min-width:1000px) and (max-width:1199px){.volta-p{width:300px;margin-left:-150px}.selos b{font-size:15px}}
+/* página larga: os recados ficam embaixo dela, para não tapar o conteúdo */
+.volta.pc .selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.volta.pc .selos b{position:static;display:none}.volta.pc .selos b.on{display:block}
+@media(prefers-reduced-motion:no-preference){.volta.pc .selos b.on{animation:selo .45s cubic-bezier(.3,1.6,.5,1)}@keyframes selo{from{opacity:0;transform:translateZ(50px) scale(.5)}}}
+@media(max-width:999px) and (orientation:landscape) and (max-height:520px){html:not(.sem3d,.calmo) .camadas li span{font-size:14px}.cont h2{font-size:44px}}
