@@ -6,171 +6,131 @@
 <title>Xande Martins | Sites para pequenos negócios</title>
 <meta name="description" content="Faço sites e sistemas web para pequenos negócios, de Belo Horizonte para todo o Brasil. Página própria, com botão de WhatsApp e tudo o que o seu cliente precisa saber antes de chamar.">
 <link rel="canonical" href="https://xandemartinsc.pages.dev/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Xande Martins | Sites para pequenos negócios">
-<meta property="og:description" content="Faço sites e sistemas web para pequenos negócios, de Belo Horizonte para todo o Brasil.">
-<meta property="og:url" content="https://xandemartinsc.pages.dev/">
-<meta property="og:image" content="https://xandemartinsc.pages.dev/og-clientes.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Xande Martins | Sites para pequenos negócios"><meta property="og:description" content="Faço sites e sistemas web para pequenos negócios, de Belo Horizonte para todo o Brasil."><meta property="og:url" content="https://xandemartinsc.pages.dev/"><meta property="og:image" content="https://xandemartinsc.pages.dev/og-inicio.png">
 <meta name="theme-color" content="#0E0F0C">
-<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alexandre Martins da Costa","alternateName":"Xande Martins","url":"https://xandemartinsc.pages.dev/","jobTitle":"Desenvolvedor de sites para pequenos negócios","address":{"@type":"PostalAddress","addressLocality":"São José da Lapa","addressRegion":"MG","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/in/alexandre-martins-da-costa-883031313","https://github.com/xANDE-git"]}</script>
-<script src="comum.js" defer></script>
+<script type="application/json" id="dados">{"zap":"5531975305303","msg":"Olá, Xande! Vi seu portfólio e queria conversar.","ramos":{"confeitaria":["Confeitaria","uma confeitaria"],"barbearia":["Barbearia","uma barbearia"],"oficina":["Oficina","uma oficina"],"pet":["Pet shop","um pet shop"],"moveis":["Marcenaria","uma marcenaria"],"vidros":["Vidraçaria","uma vidraçaria"],"outro":["Outro",""]}}</script>
+<script type="module" src="site.js"></script>
 </head>
-<body class="pg-cliente">
+<body>
 <a class="pular" href="#projetos">Pular para os projetos</a>
-<header class="w topo">
-  <div class="esq"><a class="marca" href="#inicio" aria-label="Xande Martins, início"><svg class="xm" viewBox="0 0 288 256" aria-hidden="true"><path class="x1" d="M20 32H100L144 98L188 32H268V224H210V194H228V72L164 128H124L60 72V194H78V224H20Z"/><path class="x2" d="M124 144H164L200 224H160L144 192L128 224H88Z"/></svg></a><a class="nav-cv" href="/carreira/">Currículo web <span class="st" aria-hidden="true">↗</span></a></div>
-  <nav aria-label="Principal">
-    <a href="#projetos">Projetos</a>
-    <a class="so-pc" href="#processo">Como trabalho</a>
-    <a class="so-pc" href="#sobre">Sobre</a>
-    <a href="#contato">Contato</a>
-  </nav>
-</header>
-
-<main id="inicio">
-<section class="w hero">
-  <h1 class="nome"><span class="ln l1"><span><b>X</b>ande</span></span><span class="ln l2"><span>Martins</span></span></h1>
-  <div class="hero-g">
-    <div class="hero-t">
-      <p class="frase">Faço sites e sistemas web para pequenos negócios, de Belo Horizonte para todo o Brasil. <span class="apg">Página própria, com botão de WhatsApp e tudo o que o seu cliente precisa saber antes de chamar.</span></p>
-      <p class="cta"><a class="bt" href="https://wa.me/5531975305303?text=Ol%C3%A1%2C%20Xande!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener">WhatsApp</a><a class="lk" href="#projetos">Ver os projetos <span class="st" aria-hidden="true">↓</span></a></p>
-      <ul class="fatos"><li>Região de Belo Horizonte, MG</li><li>Atendimento em todo o Brasil</li><li>Sites no ar para negócios reais</li></ul>
+<main>
+<section class="palco" id="inicio" aria-label="Abertura">
+  <div class="cena">
+    <header class="topo">
+      <a class="marca" href="#inicio" aria-label="Xande Martins, início"><svg class="xm" viewBox="0 0 288 256" aria-hidden="true"><path class="x1" d="M20 32H100L144 98L188 32H268V224H210V194H228V72L164 128H124L60 72V194H78V224H20Z"/><path class="x2" d="M124 144H164L200 224H160L144 192L128 224H88Z"/></svg><span>Xande Martins</span></a>
+      <nav aria-label="Principal"><a href="#projetos">Projetos</a><a class="so-pc" href="#trabalho">Como trabalho</a><a href="/carreira/">Currículo web</a><a class="so-pc" href="#contato">Contato</a></nav>
+    </header>
+    <div class="capa">
+      <h1><span>Sites para</span> <span>pequenos</span> <span>negócios</span></h1>
+      <div class="lugar"></div>
+      <form class="monta">
+        <label class="rot" for="negocio">Digite o nome do seu negócio e veja como fica</label>
+        <input id="negocio" type="text" maxlength="32" placeholder="Ex.: Oficina do Beto" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+        <fieldset class="chips"><legend class="vh">Escolha o ramo</legend><label class="chip"><input type="radio" name="ramo" value="confeitaria" checked autocomplete="off"><span>Confeitaria</span></label><label class="chip"><input type="radio" name="ramo" value="barbearia" autocomplete="off"><span>Barbearia</span></label><label class="chip"><input type="radio" name="ramo" value="oficina" autocomplete="off"><span>Oficina</span></label><label class="chip"><input type="radio" name="ramo" value="pet" autocomplete="off"><span>Pet shop</span></label><label class="chip"><input type="radio" name="ramo" value="moveis" autocomplete="off"><span>Marcenaria</span></label><label class="chip"><input type="radio" name="ramo" value="vidros" autocomplete="off"><span>Vidraçaria</span></label><label class="chip"><input type="radio" name="ramo" value="outro" autocomplete="off"><span>Outro</span></label></fieldset>
+        <div class="acao"><a class="bt" data-zap href="https://wa.me/5531975305303?text=Ol%C3%A1%2C%20Xande!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener"><svg class="zp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>Quero uma página assim</a>
+          <fieldset class="telas"><legend class="vh">Ver a página na tela</legend><label class="op"><input type="radio" name="t-capa" value="cel" checked autocomplete="off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10v19H7zM10.5 18.5h3"/></svg><b>Celular</b></span></label><label class="op"><input type="radio" name="t-capa" value="pc" autocomplete="off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19zM8 20.5h8M12 16.5v4"/></svg><b>Computador</b></span></label></fieldset></div>
+      </form>
     </div>
-    <div class="trio" aria-hidden="true"><span class="qd cel t1"><img src="img/cbm-cel.webp" width="780" height="1688" alt="" fetchpriority="high"></span><span class="qd cel t2"><img src="img/tz-cel.webp?v=2" width="780" height="1688" alt=""></span><span class="qd cel t3"><img src="img/dedetimax-cel.webp" width="780" height="1688" alt=""></span></div>
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <div class="camadas">
+      <div class="cam-t"><h2>O que vai na sua página</h2></div>
+      <ul><li data-placa="zap"><i aria-hidden="true"></i><b>Botão de WhatsApp</b><span>O cliente toca e a conversa abre com a mensagem pronta.</span></li><li data-placa="nome"><i aria-hidden="true"></i><b>O nome do negócio</b><span>É a primeira coisa que o cliente lê.</span></li><li data-placa="foto"><i aria-hidden="true"></i><b>Fotos reais</b><span>Do seu trabalho, escolhidas por você.</span></li><li data-placa="servicos"><i aria-hidden="true"></i><b>Seus serviços</b><span>Os que você quer que o cliente veja primeiro.</span></li><li data-placa="mapa"><i aria-hidden="true"></i><b>Endereço, horário e mapa</b><span>O cliente vê quando ir e como chegar.</span></li></ul>
+    </div>
+    <div class="pers" id="personalizar">
+      <div class="pers-g"><h2>Tudo do seu jeito</h2><p>Mexa aqui e veja a página mudar. No seu site, quem decide é você.</p><div class="pers-vao" aria-hidden="true"></div>
+        <canvas id="mini" aria-hidden="true"></canvas>
+        <form class="pers-f">
+          <fieldset class="p-tela"><legend>Tela</legend><div><label class="op"><input type="radio" name="p-tela" value="cel" checked autocomplete="off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10v19H7zM10.5 18.5h3"/></svg>Celular</span></label><label class="op"><input type="radio" name="p-tela" value="pc" autocomplete="off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19zM8 20.5h8M12 16.5v4"/></svg>Computador</span></label></div></fieldset>
+          <fieldset><legend>Cor</legend><div><label class="op cr"><input type="radio" name="p-cor" value="confeitaria" checked autocomplete="off"><span>Rosa</span></label><label class="op cr"><input type="radio" name="p-cor" value="barbearia" autocomplete="off"><span>Âmbar e preto</span></label><label class="op cr"><input type="radio" name="p-cor" value="oficina" autocomplete="off"><span>Vermelho</span></label><label class="op cr"><input type="radio" name="p-cor" value="pet" autocomplete="off"><span>Azul e amarelo</span></label><label class="op cr"><input type="radio" name="p-cor" value="moveis" autocomplete="off"><span>Verde e areia</span></label><label class="op cr"><input type="radio" name="p-cor" value="vidros" autocomplete="off"><span>Azul-claro</span></label></div></fieldset>
+          <fieldset><legend>Letra</legend><div><label class="op "><input type="radio" name="p-letra" value="confeitaria" checked autocomplete="off"><span class="l1" title="Redonda">Aa</span></label><label class="op "><input type="radio" name="p-letra" value="barbearia" autocomplete="off"><span class="l2" title="Estreita">Aa</span></label><label class="op "><input type="radio" name="p-letra" value="oficina" autocomplete="off"><span class="l3" title="Larga">Aa</span></label><label class="op "><input type="radio" name="p-letra" value="moveis" autocomplete="off"><span class="l4" title="Clássica">Aa</span></label></div></fieldset>
+          <fieldset><legend>Formato</legend><div><label class="op "><input type="radio" name="p-forma" value="28" checked autocomplete="off"><span>Redondo</span></label><label class="op "><input type="radio" name="p-forma" value="-26" autocomplete="off"><span>Cortado</span></label><label class="op "><input type="radio" name="p-forma" value="0" autocomplete="off"><span>Reto</span></label></div></fieldset>
+          <fieldset><legend>Ordem</legend><div><label class="op "><input type="radio" name="p-lay" value="confeitaria" checked autocomplete="off"><span>Foto antes</span></label><label class="op "><input type="radio" name="p-lay" value="barbearia" autocomplete="off"><span>Nome antes</span></label></div></fieldset>
+        </form></div>
+    </div>
   </div>
 </section>
 
 <section class="w sec" id="projetos" aria-labelledby="t-proj">
-  <div class="cab rv"><h2 id="t-proj">Projetos</h2><p>Cada linha mostra o print real da página, no computador e no celular.</p></div>
-  <div class="grp rv"><h3>Clientes reais</h3><p>Projetos realizados para negócios reais.</p></div>
-  
-  <article class="cli rv" id="cbm">
-    <div class="cli-t">
-      <p class="idx" aria-hidden="true"><i>/</i>01</p>
-      <h3>CBM Parts</h3>
-      <p class="tipo">Sistema web · catálogo de autopeças com painel</p>
-      <dl>
-        <div><dt>O problema</dt><dd>O cliente da loja precisa achar a peça certa pelo veículo, pelo código ou pelo nome. E o dono precisa cadastrar e corrigir as peças sozinho, sem depender de mim.</dd></div>
-        <div><dt>O que foi feito</dt><dd>Catálogo com busca por montadora, modelo e ano, uma página para cada peça e um painel com login onde o dono cadastra e edita. As peças ficam em um banco de dados. Preço e disponibilidade são combinados pelo WhatsApp, como o dono pediu.</dd></div>
-      </dl>
-      <p class="lks"><a class="lk" href="https://cbm-parts-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Abrir o catálogo <span class="st" aria-hidden="true">↗</span></a></p>
-    </div>
-    <a class="cli-p" href="https://cbm-parts-prototipo-xandedev.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-      <span class="qd pc"><img src="img/cbm-pc.webp" width="1440" height="900" alt="" loading="lazy"></span>
-      <span class="qd cel"><img src="img/cbm-cel.webp" width="780" height="1688" alt="" loading="lazy"></span>
-    </a>
-  </article>
-  <article class="cli rv" id="tz">
-    <div class="cli-t">
-      <p class="idx" aria-hidden="true"><i>/</i>02</p>
-      <h3>Barbearia TZ</h3>
-      <p class="tipo">Site de uma página · barbearia em São José da Lapa</p>
-      <dl>
-        <div><dt>O problema</dt><dd>Serviços, preços e horários ficavam só na página do aplicativo de agendamento. Faltava uma página com a cara da barbearia.</dd></div>
-        <div><dt>O que foi feito</dt><dd>Três versões visuais do mesmo site, com tabela de preços, horários com o dia de hoje em destaque e botões para agendar pelo aplicativo ou pelo WhatsApp.</dd></div>
-      </dl>
-      <p class="lks"><a class="lk" href="https://barbeariatz.com.br/" target="_blank" rel="noopener">Ver o site <span class="st" aria-hidden="true">↗</span></a><span class="outras">Outras versões: <a href="https://barbearia-tz-clube-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Clube</a>, <a href="https://barbearia-tz-tradicao-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Tradição</a>, <a href="https://barbearia-tz-raio-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Raio</a></span></p>
-    </div>
-    <a class="cli-p" href="https://barbeariatz.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-      <span class="qd pc"><img src="img/tz-pc.webp?v=2" width="1440" height="900" alt="" loading="lazy"></span>
-      <span class="qd cel"><img src="img/tz-cel.webp?v=2" width="780" height="1688" alt="" loading="lazy"></span>
-    </a>
-  </article>
-  <div class="grp grp2 rv"><h3>Demonstrações</h3><p>Negócios fictícios. Fiz para estudar e para mostrar a donos de negócio como a página deles pode ficar. Nomes, telefones, endereços e notas foram inventados só para a demonstração.</p></div>
-  <div class="pts">
-  <article class="pt rv">
-    <p class="idx" aria-hidden="true"><i>/</i>03</p>
-    <div class="pt-n"><h3><a href="projetos/dedetimax/">DedetiMax</a></h3><p>Dedetizadora</p></div>
-    <div class="pt-d"><p><span class="vh">Problema: </span>Dedetizadora que aparece no Google sem site. Quem procura não vê os serviços nem tem um jeito rápido de pedir orçamento.</p><p class="pt-f"><i aria-hidden="true">→</i><span><span class="vh">O que foi feito: </span>Página com foto na primeira tela, serviços por tipo de praga, documentação da empresa e orçamento pelo WhatsApp.</span></p></div>
-    <div class="pt-i" aria-hidden="true"><span class="qd pc"><img src="img/dedetimax-pc.webp" width="1440" height="900" alt="" loading="lazy"></span><span class="qd cel"><img src="img/dedetimax-cel.webp" width="780" height="1688" alt="" loading="lazy"></span></div>
-    <p class="pt-s"><span class="tx">Ver a demonstração</span> <span class="st" aria-hidden="true">↗</span></p>
-  </article>
-  <article class="pt rv">
-    <p class="idx" aria-hidden="true"><i>/</i>04</p>
-    <div class="pt-n"><h3><a href="projetos/papel-prosa/">Papel Prosa</a></h3><p>Papelaria e personalizados</p></div>
-    <div class="pt-d"><p><span class="vh">Problema: </span>Loja de personalizados que vende só pelo Instagram. O cliente não consegue ver a peça com o nome dele antes de pedir.</p><p class="pt-f"><i aria-hidden="true">→</i><span><span class="vh">O que foi feito: </span>Um teste em que a pessoa digita o nome, vê a etiqueta pronta e já manda o pedido pelo WhatsApp.</span></p></div>
-    <div class="pt-i" aria-hidden="true"><span class="qd pc"><img src="img/papel-prosa-pc.webp" width="1440" height="900" alt="" loading="lazy"></span><span class="qd cel"><img src="img/papel-prosa-cel.webp" width="780" height="1688" alt="" loading="lazy"></span></div>
-    <p class="pt-s"><span class="tx">Ver a demonstração</span> <span class="st" aria-hidden="true">↗</span></p>
-  </article>
-  <article class="pt rv">
-    <p class="idx" aria-hidden="true"><i>/</i>05</p>
-    <div class="pt-n"><h3><a href="projetos/lume-vidros/">Lume Vidros</a></h3><p>Vidraçaria</p></div>
-    <div class="pt-d"><p><span class="vh">Problema: </span>Vidraçaria sem site. O cliente quer ver os tipos de box, espelho e guarda-corpo antes de pedir orçamento.</p><p class="pt-f"><i aria-hidden="true">→</i><span><span class="vh">O que foi feito: </span>Página com foto grande na primeira tela, produtos com botão de orçamento, serviços, projetos, nota do Google e WhatsApp.</span></p></div>
-    <div class="pt-i" aria-hidden="true"><span class="qd pc"><img src="img/lume-vidros-pc.webp" width="1440" height="900" alt="" loading="lazy"></span><span class="qd cel"><img src="img/lume-vidros-cel.webp" width="780" height="1688" alt="" loading="lazy"></span></div>
-    <p class="pt-s"><span class="tx">Ver a demonstração</span> <span class="st" aria-hidden="true">↗</span></p>
-  </article>
-  <article class="pt rv">
-    <p class="idx" aria-hidden="true"><i>/</i>06</p>
-    <div class="pt-n"><h3><a href="projetos/alto-giro/">Alto Giro</a></h3><p>Centro automotivo</p></div>
-    <div class="pt-d"><p><span class="vh">Problema: </span>Oficina sem site. O cliente quer saber se ela faz o serviço e como pedir orçamento.</p><p class="pt-f"><i aria-hidden="true">→</i><span><span class="vh">O que foi feito: </span>Lista de serviços e um botão que abre o WhatsApp já pedindo o modelo do carro e o serviço.</span></p></div>
-    <div class="pt-i" aria-hidden="true"><span class="qd pc"><img src="img/alto-giro-pc.webp" width="1440" height="900" alt="" loading="lazy"></span><span class="qd cel"><img src="img/alto-giro-cel.webp" width="780" height="1688" alt="" loading="lazy"></span></div>
-    <p class="pt-s"><span class="tx">Ver a demonstração</span> <span class="st" aria-hidden="true">↗</span></p>
-  </article>
-  <article class="pt rv">
-    <p class="idx" aria-hidden="true"><i>/</i>07</p>
-    <div class="pt-n"><h3><a href="projetos/mi-au/">Mi.Au</a></h3><p>Pet shop</p></div>
-    <div class="pt-d"><p><span class="vh">Problema: </span>Pet shop de bairro que agenda banho e tosa só por mensagem. O tutor não vê os serviços nem o horário antes de chamar.</p><p class="pt-f"><i aria-hidden="true">→</i><span><span class="vh">O que foi feito: </span>Página com serviços, horário, endereço e um botão que abre o WhatsApp já com a mensagem de agendamento pronta.</span></p></div>
-    <div class="pt-i" aria-hidden="true"><span class="qd pc"><img src="img/mi-au-pc.webp" width="1440" height="900" alt="" loading="lazy"></span><span class="qd cel"><img src="img/mi-au-cel.webp" width="780" height="1688" alt="" loading="lazy"></span></div>
-    <p class="pt-s"><span class="tx">Ver a demonstração</span> <span class="st" aria-hidden="true">↗</span></p>
-  </article>
-  <article class="pt rv">
-    <p class="idx" aria-hidden="true"><i>/</i>08</p>
-    <div class="pt-n"><h3><a href="projetos/doce-forno/">Doce Forno</a></h3><p>Confeitaria</p></div>
-    <div class="pt-d"><p><span class="vh">Problema: </span>Confeitaria que vende por encomenda no WhatsApp e no Instagram. O cliente não vê o cardápio com preço nem sabe o que sai no dia.</p><p class="pt-f"><i aria-hidden="true">→</i><span><span class="vh">O que foi feito: </span>Página com o bolo do dia, cardápio filtrável por categoria, como pedir e botão de WhatsApp com o pedido já escrito. Os blocos aparecem aos poucos ao rolar a página.</span></p></div>
-    <div class="pt-i" aria-hidden="true"><span class="qd pc"><img src="img/doce-forno-pc.webp?v=2" width="1440" height="900" alt="" loading="lazy"></span><span class="qd cel"><img src="img/doce-forno-cel.webp?v=2" width="780" height="1688" alt="" loading="lazy"></span></div>
-    <p class="pt-s"><span class="tx">Ver a demonstração</span> <span class="st" aria-hidden="true">↗</span></p>
-  </article>
+  <h2 id="t-proj">Projetos para negócios reais</h2>
+  <div class="clis">
+    <article class="cli" id="cbm">
+      <a class="janela gira" href="https://cbm-parts-prototipo-xandedev.pages.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/cbm-cel-fundo.webp"><img class="" src="img/cbm-pc-fundo.webp" width="1800" height="1125" alt="" loading="lazy" decoding="async"></picture><span class="disco"><img class="peca" src="img/cbm-embreagem.webp" width="660" height="660" alt="" loading="lazy"></span><picture><source media="(max-width:700px)" srcset="img/cbm-cel-frente.webp"><img class="frente" src="img/cbm-pc-frente.webp" width="1800" height="1125" alt="" loading="lazy" decoding="async"></picture></a>
+      <div class="cli-t"><h3>CBM Parts</h3><p class="tipo">Catálogo de autopeças com painel (em teste)</p><p>O cliente acha a peça pelo veículo, pelo código ou pelo nome. O dono cadastra e corrige tudo em um painel com login, sem depender de mim.</p>
+        <p class="acoes"><a class="bt2" href="https://cbm-parts-prototipo-xandedev.pages.dev" target="_blank" rel="noopener">Abrir o catálogo<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></p></div>
+    </article>
+    <article class="cli" id="tz">
+      <a class="janela" href="https://barbeariatz.com.br/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/tz-cel-longo.webp"><img class="" src="img/tz-pc-longo.webp" width="1800" height="1125" alt="" loading="lazy" decoding="async"></picture></a>
+      <div class="cli-t"><h3>Barbearia TZ</h3><p class="tipo">Barbearia em São José da Lapa</p><p>Serviços, preços e o horário de hoje na mesma página. O cliente agenda pelo aplicativo ou pelo WhatsApp.</p>
+        <p class="acoes"><a class="bt2" href="https://barbeariatz.com.br/" target="_blank" rel="noopener">Ver o site<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></p></div>
+    </article>
   </div>
 </section>
 
-<section class="w sec" id="processo" aria-labelledby="t-proc">
-  <div class="cab rv"><h2 id="t-proc">Como eu trabalho</h2></div>
-  <p class="grande rv">Cada site é feito para o negócio, e não a partir de um modelo pronto. <span class="apg">Você me conta como o negócio funciona. Eu monto a página e te mostro antes de ela ir para o ar.</span></p>
-  <div class="esc">
-    <div class="col rv"><h3>O que eu preciso de você</h3><ul><li>Como o negócio funciona e quem é o seu cliente.</li><li>Serviços, horários e, se trabalha com preço fixo, a tabela.</li><li>Fotos reais do negócio, do Instagram ou do Google.</li></ul></div>
-    <div class="col rv"><h3>O que você recebe</h3><ul><li>Página própria, pensada primeiro para o celular.</li><li>Botão de WhatsApp com a mensagem já escrita.</li><li>Endereço, horário e mapa fáceis de achar.</li></ul></div>
-    <div class="col rv"><h3>Antes de ir para o ar</h3><ul><li>Testo no celular e no computador.</li><li>Você vê e aprova antes de publicar.</li><li>Depois de publicar, confiro se está tudo funcionando.</li></ul></div>
+
+<section class="sec dest" aria-labelledby="t-movelaria-tauari">
+  <div class="w cab"><h2 id="t-movelaria-tauari">Um site com o produto em 3D</h2><div><p>A Movelaria Tauari é um negócio fictício que criei para mostrar até onde um site pode ir. Role para desmontar o móvel, depois puxe a trena e mude a largura.</p><p class="acoes"><a class="bt2" href="/projetos/movelaria-tauari/">Abrir o site da Tauari<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></p></div></div>
+  <div class="w dest-pista" data-destaque="{&quot;id&quot;:&quot;movelaria-tauari&quot;,&quot;a&quot;:36,&quot;b&quot;:23,&quot;rotulo&quot;:&quot;Puxe a trena&quot;,&quot;de&quot;:120,&quot;ate&quot;:340,&quot;passo&quot;:10,&quot;pc&quot;:240,&quot;cel&quot;:160,&quot;unidade&quot;:&quot;centímetros&quot;,&quot;aviso&quot;:&quot;O pedido chega assim no WhatsApp da loja:&quot;,&quot;mensagem&quot;:&quot;Olá! Vi o site de vocês e queria o orçamento de um aparador de {v} cm de largura em freijó.&quot;}">
+    <div class="dest-j"><picture><source media="(max-width:700px),(max-width:999px) and (orientation:portrait)" srcset="img/movelaria-tauari/cel-a0.webp"><img src="img/movelaria-tauari/pc-a0.webp" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas>
+      <div class="dest-c"><label><span>Puxe a trena</span><input type="range" min="120" max="340" step="10" value="240" autocomplete="off"></label><p><span>O pedido chega assim no WhatsApp da loja:</span> <b></b></p></div></div>
   </div>
 </section>
 
-<section class="w sec sobre" id="sobre" aria-labelledby="t-sobre">
-  <div class="cab rv"><h2 id="t-sobre">Sobre</h2></div>
-  <div class="sobre-g">
-    <div class="sobre-t rv">
-      <p>Sou o Xande, da região metropolitana de Belo Horizonte. Curso Análise e Desenvolvimento de Sistemas, com formatura prevista para dezembro de 2027.</p>
-      <p>Estou sempre estudando: faço cursos e acompanho o que há de novo em criação de sites e sistemas web.</p>
-      <dl class="fts"><div><dt>Formação</dt><dd>Análise e Desenvolvimento de Sistemas, em curso. Formado em Enfermagem.</dd></div><div><dt>Cursos</dt><dd>Criação de sites e primeiros cursos de Java, na Alura.</dd></div><div><dt>Atendo</dt><dd>Todo o Brasil, online. Presencialmente, na região de Belo Horizonte.</dd></div></dl>
-    </div>
-    <ol class="anos" aria-label="Trajetória"><li class="rv"><b>2023</b><span>Formatura em Enfermagem, pela FAMINAS, em Belo Horizonte.</span></li><li class="rv"><b>2025</b><span>Início do curso de Análise e Desenvolvimento de Sistemas.</span></li><li class="rv"><b>2026</b><span>Primeiros sites e sistemas web para pequenos negócios.</span></li><li class="rv"><b>2027</b><span>Formatura prevista para dezembro.</span></li></ol>
+<section class="sec demos" aria-labelledby="t-demo">
+  <div class="w cab"><h2 id="t-demo">Exemplos por ramo</h2><p>Os negócios são fictícios. Servem para você ver como a página do seu ramo pode ficar.</p></div>
+  <div class="vitrine">
+      <article class="dm on">
+        <a class="dm-i" href="/projetos/dedetimax/" tabindex="-1" aria-hidden="true"><img class="cel" src="img/dedetimax-cel.webp?v=3" width="780" height="1688" alt="" loading="lazy" decoding="async"><img class="pc" src="img/dedetimax-pc.webp?v=3" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+        <div class="dm-t"><h3>Dedetizadora</h3><p>Serviços por praga e orçamento pelo WhatsApp.</p><a class="bt2" href="/projetos/dedetimax/">Ver DedetiMax<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+      </article>
+      <article class="dm dep">
+        <a class="dm-i" href="/projetos/papel-prosa/" tabindex="-1" aria-hidden="true"><img class="cel" src="img/papel-prosa-cel.webp?v=3" width="780" height="1688" alt="" loading="lazy" decoding="async"><img class="pc" src="img/papel-prosa-pc.webp?v=3" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+        <div class="dm-t"><h3>Papelaria</h3><p>O cliente digita o nome e vê a etiqueta antes de pedir.</p><a class="bt2" href="/projetos/papel-prosa/">Ver Papel Prosa<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+      </article>
+      <article class="dm dep">
+        <a class="dm-i" href="/projetos/lume-vidros/" tabindex="-1" aria-hidden="true"><img class="cel" src="img/lume-vidros-cel.webp?v=3" width="780" height="1688" alt="" loading="lazy" decoding="async"><img class="pc" src="img/lume-vidros-pc.webp?v=3" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+        <div class="dm-t"><h3>Vidraçaria</h3><p>Box, espelho e guarda-corpo, cada um com seu botão de orçamento.</p><a class="bt2" href="/projetos/lume-vidros/">Ver Lume Vidros<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+      </article>
+      <article class="dm dep">
+        <a class="dm-i" href="/projetos/alto-giro/" tabindex="-1" aria-hidden="true"><img class="cel" src="img/alto-giro-cel.webp?v=3" width="780" height="1688" alt="" loading="lazy" decoding="async"><img class="pc" src="img/alto-giro-pc.webp?v=3" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+        <div class="dm-t"><h3>Oficina</h3><p>O WhatsApp já pergunta o modelo do carro e o serviço.</p><a class="bt2" href="/projetos/alto-giro/">Ver Alto Giro<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+      </article>
+      <article class="dm dep">
+        <a class="dm-i" href="/projetos/mi-au/" tabindex="-1" aria-hidden="true"><img class="cel" src="img/mi-au-cel.webp?v=3" width="780" height="1688" alt="" loading="lazy" decoding="async"><img class="pc" src="img/mi-au-pc.webp?v=3" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+        <div class="dm-t"><h3>Pet shop</h3><p>Banho e tosa com horário, endereço e botão para agendar.</p><a class="bt2" href="/projetos/mi-au/">Ver Mi.Au<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+      </article>
+      <article class="dm dep">
+        <a class="dm-i" href="/projetos/doce-forno/" tabindex="-1" aria-hidden="true"><img class="cel" src="img/doce-forno-cel.webp?v=3" width="780" height="1688" alt="" loading="lazy" decoding="async"><img class="pc" src="img/doce-forno-pc.webp?v=3" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+        <div class="dm-t"><h3>Confeitaria</h3><p>Bolo do dia, cardápio por categoria e pedido pelo WhatsApp.</p><a class="bt2" href="/projetos/doce-forno/">Ver Doce Forno<svg class="st" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+      </article>
   </div>
+</section>
+
+<section class="sec trab" id="trabalho" aria-labelledby="t-trab">
+  <div class="ob"><div class="w ob-p">
+    <div class="ob-t"><h2 id="t-trab">Como eu trabalho</h2><p>Você participa do começo ao fim: me conta o que quer, vê cada versão e diz o que mudar. A página só fica pronta quando estiver do seu jeito.</p></div>
+    <ol><li data-quem="vc"><em>Você</em><b>Me conta do negócio</b><span>O que você faz, o que quer mostrar e o que não quer.</span></li><li data-quem="eu"><em>Eu</em><b>Monto a primeira versão</b><span>Com as suas fotos e os seus textos. Mando o link para você abrir no celular.</span></li><li data-quem="vc"><em>Você</em><b>Olha e diz o que mudar</b><span>Cor, foto, texto, ordem das partes. Pode falar do seu jeito.</span></li><li data-quem="eu"><em>Eu</em><b>Mudo o que você pediu</b><span>E mando o link de novo, para você conferir.</span></li><li data-quem="vc"><em>Você</em><b>Aprova</b><span>Só depois disso a página vai para o ar.</span></li></ol>
+    <div class="ob-c" aria-hidden="true"><p class="vez"><span>Você</span><span>Eu</span></p><div class="ob-f"><canvas></canvas><p class="nota" data-de="2.12 3.3">Usa as cores da minha loja</p><p class="nota" data-de="2.45 3.5">Quero o nome em cima da foto</p><p class="nota" data-de="4.3 9">Ficou como eu queria. Pode publicar!</p></div></div>
+  </div></div>
+  <div class="w sobre" id="sobre"><h2>Sobre</h2><p>Sou o Xande, moro na região metropolitana de Belo Horizonte e faço sites para pequenos negócios. Curso Análise e Desenvolvimento de Sistemas, com formatura prevista para dezembro de 2027. Atendo todo o Brasil online e, na região de Belo Horizonte, também pessoalmente.</p></div>
 </section>
 </main>
+<a class="zf" data-zap href="https://wa.me/5531975305303?text=Ol%C3%A1%2C%20Xande!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg class="zp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg></a>
 
 <footer id="contato">
-  <div class="cont">
-    <svg class="xg" viewBox="0 0 288 256" aria-hidden="true"><path class="x1" d="M20 32H100L144 98L188 32H268V224H210V194H228V72L164 128H124L60 72V194H78V224H20Z"/><path class="x2" d="M124 144H164L200 224H160L144 192L128 224H88Z"/></svg>
+  <div class="cont"><svg class="xg" viewBox="0 0 288 256" aria-hidden="true"><path class="x1" d="M20 32H100L144 98L188 32H268V224H210V194H228V72L164 128H124L60 72V194H78V224H20Z"/><path class="x2" d="M124 144H164L200 224H160L144 192L128 224H88Z"/></svg>
     <div class="w cont-g">
-      <div class="cont-t">
-        <h2>Vamos conversar</h2>
-        <p>Tem um negócio e quer uma página própria? Manda uma mensagem no WhatsApp.</p>
-        <a class="bt inv" href="https://wa.me/5531975305303?text=Ol%C3%A1%2C%20Xande!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-      <ul class="cont-l">
-        <li><a href="https://wa.me/5531975305303?text=Ol%C3%A1%2C%20Xande!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener"><span>WhatsApp</span><span><span class="tl">Mandar mensagem</span> <span class="st" aria-hidden="true">↗</span></span></a></li>
-        <li><a href="mailto:xandemartinscosta@gmail.com"><span>E-mail</span><span><span class="tl">xandemartinscosta@gmail.com</span> <span class="st" aria-hidden="true">↗</span></span></a></li>
-      </ul>
+      <h2>Me conta do seu negócio</h2>
+      <div class="cont-m"><p>Sua mensagem já vai escrita:</p><p class="balao" id="msg" aria-live="polite">Olá, Xande! Vi seu portfólio e queria conversar.</p>
+        <a class="bt inv" data-zap href="https://wa.me/5531975305303?text=Ol%C3%A1%2C%20Xande!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar." target="_blank" rel="noopener"><svg class="zp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>Mandar no WhatsApp</a>
+        <p class="mail">Ou por e-mail: <a href="mailto:xandemartinscosta@gmail.com">xandemartinscosta@gmail.com</a></p></div>
     </div>
   </div>
-  <div class="rod">
-    <div class="w rod-m"><p>Nas demonstrações, nomes, telefones, endereços e notas são fictícios.</p><p>Atualizado em dezembro de 2026. © Xande Martins</p></div>
-    <p class="rod-n" aria-hidden="true">Xande Martins</p>
-  </div>
+  <div class="rod"><div class="w rod-m"><p>Nas demonstrações, nomes, telefones, endereços e notas são fictícios.</p><p>Atualizado em dezembro de 2026. © Xande Martins</p></div>
+  <p class="rod-n" aria-hidden="true">Xande Martins</p></div>
 </footer>
 </body>
 </html>

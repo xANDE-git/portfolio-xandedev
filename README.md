@@ -11,13 +11,13 @@ Site com a minha apresentação profissional, em português e inglês.
 | `/` | Página comercial: sites para pequenos negócios |
 | `/carreira/` | Apresentação de carreira em português |
 | `/carreira/en/` | Mesma apresentação em inglês |
-| `/projetos/<nome>/` | Páginas de projetos: alto-giro, dedetimax, doce-forno, lume-vidros, mi-au, papel-prosa |
+| `/projetos/<nome>/` | Páginas de projetos: alto-giro, dedetimax, doce-forno, lume-vidros, mi-au, movelaria-tauari, papel-prosa |
 
 Os currículos em PDF (português e inglês) estão na raiz.
 
 ## Como funciona
 
-Site estático: HTML, CSS e JavaScript puros, sem framework e sem build. As regras de segurança e cache ficam em `_headers`. Publicado no Cloudflare Pages.
+Site estático: HTML, CSS e JavaScript, sem framework. A página inicial usa Three.js para o exemplo em 3D (empacotado com esbuild em `site.js`); quem não tem 3D ou prefere menos movimento vê a mesma página, plana. As regras de segurança e cache ficam em `_headers`. Publicado no Cloudflare Pages.
 
 ## Como foi feito
 
