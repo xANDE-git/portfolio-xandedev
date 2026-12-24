@@ -339,3 +339,12 @@ h1{font-stretch:125%;line-height:.86;font-size:min(11.7vw,9svh)}h1 span{display:
 /* contato no celular e no tablet: a página aparece inteira, sem as etiquetas em cima do nome e sem o risco do logo atrás do formulário */
 @media(max-width:999px){.xg,.selos,.volta.pc .selos{display:none}.volta{height:auto;overflow:visible;margin:0;padding:10px 0 18px}.volta-p{width:min(42vw,168px)}.volta.pc .volta-p{width:min(80vw,460px)}}
 @media(max-width:999px) and (prefers-reduced-motion:no-preference){.cont:not(.chegou) .volta-p{--sobe:9%}}
+
+/* celular: seta que passa para a próxima etapa de "Como eu trabalho"; fica ao lado do desenho, longe do botão fixo do WhatsApp */
+.adiante{display:none}
+@media(max-width:999px){
+  .viva .ob-t{grid-area:1/1}.viva .ob-c{grid-area:2/1}.viva ol{grid-area:3/1;outline:0}
+  .viva .adiante{grid-area:2/1;order:3;justify-self:end;align-self:center;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:#1C1E19;color:var(--a);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);cursor:pointer;touch-action:manipulation;transition:opacity .3s,visibility .3s}
+  .viva .adiante.fim{opacity:0;visibility:hidden}.adiante:focus-visible{outline:2px solid var(--a);outline-offset:-3px}
+}
+@media(max-width:999px) and (prefers-reduced-motion:no-preference){.chama path{animation:chama 1.1s var(--e) .5s 3}@keyframes chama{40%{transform:translateX(4px)}}}
