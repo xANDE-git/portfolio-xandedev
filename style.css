@@ -147,9 +147,9 @@ h1{font-stretch:125%;line-height:.86;font-size:min(11.7vw,9svh)}h1 span{display:
 }
 @media(min-width:1000px) and (max-width:1199px){.dm{flex-basis:300px}}
 @media(min-width:1200px){
-  .vitrine{--util:calc(min(100vw,1760px) - 140px);--aberta:calc(var(--util)*.5283);overflow:visible;gap:12px;height:calc(var(--aberta)*.625 + 112px);margin-top:56px;padding-inline:var(--mg);max-width:1760px;margin-inline:auto}
+  .vitrine{--util:calc(min(100vw,1760px) - 116px);--aberta:calc(var(--util)*.58);overflow:visible;gap:12px;height:calc(var(--aberta)*.625 + 112px);margin-top:56px;padding-inline:var(--mg);max-width:1760px;margin-inline:auto}
   .dm{position:relative;flex:1 1 0;max-width:none;min-width:0;overflow:hidden;cursor:pointer;--c:22px;clip-path:var(--corte);background:var(--l);transition:flex-grow .8s var(--d);--d:cubic-bezier(.25,.9,.25,1)}
-  .dm.on{flex-grow:5.6;--c:40px;cursor:auto}
+  .dm.on{flex-grow:4.14;--c:40px;cursor:auto}
   .dm-i{position:absolute;inset:0 0 56px;aspect-ratio:auto;clip-path:none}
   .dm-i img{position:absolute;left:0;top:0;max-width:none;transition:opacity .55s}
   .dm-i .cel{width:auto;height:100%;object-fit:contain}
@@ -172,7 +172,7 @@ h1{font-stretch:125%;line-height:.86;font-size:min(11.7vw,9svh)}h1 span{display:
   .camadas li{width:192px}.camadas li b{font-size:17px;margin-top:-10px}.camadas li span{font-size:16px}
 }
 .sem3d .camadas li,.calmo .camadas li{width:auto}.calmo .camadas li span,.sem3d .camadas li span{display:block}
-@media(min-width:1000px){.sem3d #tela{height:76svh;inset:13svh 7vw auto auto}}
+@media(min-width:1000px){.sem3d #tela{height:min(76svh,45vw);inset:13svh 4vw auto auto}}
 /* celular deitado: duas colunas, para o botão caber na primeira tela */
 @media(max-width:999px) and (orientation:landscape) and (max-height:520px){
   .cena{min-height:0}.capa{display:block;padding-top:56px}
@@ -310,3 +310,32 @@ h1{font-stretch:125%;line-height:.86;font-size:min(11.7vw,9svh)}h1 span{display:
 .volta.pc .selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.volta.pc .selos b{position:static;display:none}.volta.pc .selos b.on{display:block}
 @media(prefers-reduced-motion:no-preference){.volta.pc .selos b.on{animation:selo .45s cubic-bezier(.3,1.6,.5,1)}@keyframes selo{from{opacity:0;transform:translateZ(50px) scale(.5)}}}
 @media(max-width:999px) and (orientation:landscape) and (max-height:520px){html:not(.sem3d,.calmo) .camadas li span{font-size:14px}.cont h2{font-size:44px}}
+@media(min-width:600px) and (max-width:999px) and (orientation:portrait){.sem3d:not(.tela-pc) #tela{height:36svh;inset:35svh 6vw auto auto}}
+/* celular mais curto (24/12/2026): o que era um embaixo do outro passa para o lado; os trechos em 3D continuam, só com percurso menor */
+@media(max-width:999px){
+  .palco{height:300svh}.dest-pista::after{height:60svh}
+  .sec{padding-top:56px}.demos,.trab{padding-top:64px}
+  .clis{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:24px calc(var(--mg)*-1) 0;padding-inline:var(--mg);scroll-padding-inline:var(--mg)}.clis::-webkit-scrollbar{display:none}
+  .cli{flex:0 0 86%;max-width:520px;min-width:0;scroll-snap-align:start}.clis .janela{animation:none}
+  .viva{height:auto}.viva .ob-p{position:static;height:auto;grid-template:auto auto auto/minmax(0,1fr);gap:16px;padding-block:0}
+  .viva .ob-c{grid-area:auto;height:min(58svh,440px)}
+  .viva .ob-t p{display:block}
+  .viva ol{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--mg)*-1);padding-inline:var(--mg);scroll-padding-inline:var(--mg)}.viva ol::-webkit-scrollbar{display:none}
+  .viva li{position:static;flex:0 0 80%;max-width:420px;align-content:start;scroll-snap-align:start;opacity:.4;visibility:visible;border-top:2px solid var(--l);padding-top:12px}.viva li.on{opacity:1;border-top-color:var(--a)}
+  .trab .sobre{margin-top:56px}
+  .cont{margin-top:64px;padding:48px 0}
+  .conta fieldset:first-of-type>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--mg)*-1);padding:2px var(--mg)}.conta fieldset:first-of-type>div::-webkit-scrollbar{display:none}.conta fieldset:first-of-type .chip{flex:none}
+  .volta{height:270px}.volta-p{width:min(52vw,205px)}
+}
+/* folga para a última etapa também encaixar à esquerda; deitado o desenho tem altura própria */
+@media(max-width:999px){.viva ol::after{content:"";flex:0 0 calc(max(20%,100% - 420px) - 16px)}}
+@media(max-width:999px) and (orientation:landscape) and (max-height:520px){.viva .ob-c{height:300px}}
+
+/* outros sites com 3D */
+.tresd ul{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:44px}.tresd .janela{aspect-ratio:16/10;--c:22px}.tresd h3{font-size:26px;font-weight:900;font-stretch:112%;line-height:1.05;margin-top:18px}.tresd li p{color:#A9ABA0;margin:8px 0 16px;font-size:17px;line-height:1.4;max-width:44ch}
+@media(min-width:700px){.tresd ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tresd li{display:flex;flex-direction:column;align-items:flex-start}.tresd .janela{width:100%}.tresd li p{flex:1}}
+@media(min-width:1000px){.tresd ul{margin-top:56px;gap:28px}.tresd .janela{--c:30px}.tresd h3{font-size:clamp(26px,2.1vw,36px);margin-top:22px}}
+@media(max-width:699px){.tresd ul{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:24px calc(var(--mg)*-1) 0;padding-inline:var(--mg);scroll-padding-inline:var(--mg)}.tresd ul::-webkit-scrollbar{display:none}.tresd li{flex:0 0 86%;max-width:520px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start}.tresd li .janela{width:100%}.tresd li p{flex:1}}
+/* contato no celular e no tablet: a página aparece inteira, sem as etiquetas em cima do nome e sem o risco do logo atrás do formulário */
+@media(max-width:999px){.xg,.selos,.volta.pc .selos{display:none}.volta{height:auto;overflow:visible;margin:0;padding:10px 0 18px}.volta-p{width:min(42vw,168px)}.volta.pc .volta-p{width:min(80vw,460px)}}
+@media(max-width:999px) and (prefers-reduced-motion:no-preference){.cont:not(.chegou) .volta-p{--sobe:9%}}
