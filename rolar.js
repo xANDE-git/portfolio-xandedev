@@ -1,6 +1,7 @@
 // "Role para baixo" na primeira tela e, onde há sequência animada, um toque no meio da tela avança.
 // Fonte única: Sites/_apoio/rolar. Edite aqui e rode `node instalar.mjs` para copiar aos sites.
 // Na tag: data-y = altura da pílula no celular (% da tela); data-tela = seção que o toque percorre (sem isso, não há toque);
+// data-monta = montador: enquanto ele está na tela a faixa de orçamento some, para não cobrir as opções;
 // data-ate = até que parte dela o toque avança (1 = até o fim), para não atrapalhar o montador.
 (() => {
   const d = document.currentScript.dataset, pt = document.documentElement.lang.startsWith('pt');
@@ -18,16 +19,25 @@
     @media(max-width:900px){.rolar{font-size:27px}.rolar span{margin-bottom:8px}.rolar svg{width:56px;height:26px;margin-top:-6px}}
     @media(max-width:900px) and (orientation:portrait){.rolar{bottom:auto;top:var(--rolar-y);translate:-50% -50%}}
     @media(prefers-reduced-motion:no-preference){.rolar svg{animation:rolar-seta 1.5s ease-in-out infinite}.rolar svg:nth-of-type(2){animation-delay:.18s}.rolar svg:nth-of-type(3){animation-delay:.36s}@keyframes rolar-seta{0%,60%,100%{translate:0 0}30%{translate:0 6px}}}
+    /* data-estilo="limpo": uma seta só, texto reto e sem brilho, como um link do próprio site */
+    .rolar.limpo{font-style:normal;font-weight:700;font-size:17px;filter:none;letter-spacing:0}
+    .rolar.limpo span{margin:0}
+    .rolar.limpo svg{width:26px;height:13px;margin-top:2px;stroke-width:4;opacity:1}
+    .rolar.limpo svg~svg{display:none}
+    @media(max-width:900px){.rolar.limpo{font-size:18px}.rolar.limpo svg{width:32px;height:15px}}
+    @media(min-width:901px){.rolar.limpo{left:var(--m,48px);translate:none}}
     @media print{.rolar{display:none}}`);
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, folha];
 
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'rolar' + (d.cor ? ' ' + d.cor : '');
+  b.type = 'button'; b.className = 'rolar' + (d.cor ? ' ' + d.cor : '') + (d.estilo ? ' ' + d.estilo : '');
   const seta = '<svg viewBox="0 0 56 26" aria-hidden="true"><path d="M4 5l24 15L52 5"/></svg>';
   b.innerHTML = `<span>${pt ? 'Role para baixo' : 'Scroll down'}</span>` + seta + seta + seta;
   const h1 = document.querySelector('h1');
   if (h1) b.style.fontFamily = getComputedStyle(h1).fontFamily;
-  b.style.setProperty('--rolar-y', (d.y || 86) * innerHeight / 100 + 'px');
+  let largura = 0; // refaz só quando a largura muda (celular virado); a barra do navegador que some não conta
+  const altura = () => { if (innerWidth !== largura) { largura = innerWidth; b.style.setProperty('--rolar-y', (d.y || 86) * innerHeight / 100 + 'px'); } };
+  altura(); addEventListener('resize', altura);
   if (d.x) b.style.setProperty('--rolar-x', d.x + '%');
   document.body.append(b);
 
@@ -78,7 +88,8 @@
     faixa.addEventListener('click', () => origem.click()); // o mesmo caminho do botão do site
     document.body.append(faixa);
     const aVista = e => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && e.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false; };
-    const ve = () => document.documentElement.classList.toggle('oq-on', faixa.classList.toggle('ve', scrollY > innerHeight * .8 && scrollY + innerHeight < document.documentElement.scrollHeight - 90 && !naPagina.some(aVista)));
+    const monta = d.monta && document.querySelector(d.monta), noMontador = () => { const r = monta?.getBoundingClientRect(); return !!r && r.top < innerHeight * .8 && r.bottom > innerHeight * .4; };
+    const ve = () => { if (innerWidth <= 900) document.documentElement.classList.toggle('oq-on', faixa.classList.toggle('ve', scrollY > innerHeight * .8 && scrollY + innerHeight < document.documentElement.scrollHeight - 90 && !noMontador() && !naPagina.some(aVista))); };
     addEventListener('scroll', ve, { passive: true });
     setInterval(ve, 400);
   }
