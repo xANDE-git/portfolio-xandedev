@@ -90,3 +90,5 @@
 .par{display:grid;gap:72px}.progs h3+.tipo{margin:14px 0 6px}.progs p:not(.tipo,.acoes){color:#C2C4B9;line-height:1.45}
 @media(max-width:699px){.mais3d{min-width:0}.mais3d .protos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--mg)*-1);padding-inline:var(--mg);scroll-padding-inline:var(--mg)}.mais3d .protos::-webkit-scrollbar{display:none}.mais3d li{flex:0 0 80%;scroll-snap-align:start}}
 @media(min-width:1000px){.mais3d h4{font-size:26px}.mais3d .protos{margin-top:24px}.par{grid-template-columns:1fr 1fr;gap:40px;align-items:start}.cv .par .caso{grid-template-columns:minmax(0,1fr);gap:28px}.cv .par .janela{aspect-ratio:16/10;--c:32px}.par .caso h3{font-size:clamp(30px,2.6vw,42px)}}
+
+.progs{grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.progs{grid-template-columns:repeat(2,minmax(0,1fr))}}
